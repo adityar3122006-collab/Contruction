@@ -3,6 +3,7 @@ import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Header from './components/Header';
+import Footer from './Components/Footer';
 
 import HomePage from './Pages/HomePage';
 import AboutPage from './Pages/AboutPage';
@@ -19,6 +20,7 @@ function App() {
         <Route path="/services" element={<ServicesPage />} />
       </Routes>
 
+      <Footer />  
     </BrowserRouter>
   );
 }
