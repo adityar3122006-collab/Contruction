@@ -10,9 +10,7 @@ import {
   Building2,
   ChevronDown,
   MessageCircle,
-  X,
-  Target,
-  HardHat
+  X
 } from 'lucide-react';
 
 import './Contact.css';
@@ -34,58 +32,68 @@ function Contact() {
     {
       icon: Phone,
       title: 'Call Us',
-      detail: '+91 98765 43210',
+      detail: '+91 7874152686',
       subtext: 'Speak with our team',
-      link: 'tel:+919876543210'
+      link: 'tel:+917874152686'
+    },
+    {
+      icon: Phone,
+      title: 'Call Us',
+      detail: '+91 9979206812',
+      subtext: 'Connect with VSK Construction',
+      link: 'tel:+919979206812'
     },
     {
       icon: Mail,
       title: 'Email Us',
-      detail: 'info@infravioconstructions.com',
+      detail: 'vskconstruction32@gmail.com',
       subtext: 'Send us your enquiry',
-      link: 'mailto:info@infravioconstructions.com'
+      link: 'mailto:vskconstruction32@gmail.com'
     },
     {
       icon: MapPin,
-      title: 'Visit Our Office',
-      detail: 'Business Centre',
-      subtext: 'Ahmedabad, Gujarat, India',
+      title: 'Our Location',
+      detail: 'Vitthalnagar - Ranoli',
+      subtext: 'Vadodara, Gujarat, India',
       link: '#office'
-    },
-    {
-      icon: Clock,
-      title: 'Working Hours',
-      detail: 'Mon - Sat',
-      subtext: '9:00 AM - 6:00 PM',
-      link: '#contact-form'
     }
+  ];
+
+  const services = [
+    'Trimix Flooring',
+    'RCC Road Construction',
+    'Laser Finishing',
+    'Groove Cutting',
+    'Epoxy Flooring',
+    'VDF Flooring',
+    'Other'
   ];
 
   const faqs = [
     {
-      question: 'What construction services do you offer?',
+      question: 'What construction services does VSK Construction offer?',
       answer:
-        'Our project portfolio covers residential construction, commercial construction, architectural planning, interior and exterior design, renovation and project management.'
+        'VSK Construction specializes in Trimix Flooring, RCC Road Construction, Laser Finishing, Groove Cutting, Epoxy Flooring and VDF Finishing.'
     },
     {
       question: 'How can I request a project quotation?',
       answer:
-        'You can submit your project details through our contact form. Share your requirements, project type and preferred contact details to begin a consultation.'
+        'You can contact our team by phone or email, or submit your project requirements through the enquiry form on this page.'
     },
     {
-      question: 'Can I discuss a custom construction project?',
+      question: 'Do you provide industrial flooring solutions?',
       answer:
-        'Yes. You can contact our team to discuss your project ideas, requirements, design preferences and expected scope of work.'
+        'Yes. Our specialized flooring solutions include Trimix Flooring, Epoxy Flooring and VDF Finishing for suitable industrial and commercial applications.'
     },
     {
-      question: 'Do you provide project planning assistance?',
+      question: 'Can I discuss a custom flooring or road project?',
       answer:
-        'Our proposed services include project planning and coordination to help organize the different stages of a construction project.'
+        'Yes. Contact our team with your project location, requirements and approximate project scope so we can discuss the next steps.'
     },
     {
-      question: 'How can I get in touch with your team?',
+      question: 'How can I get in touch with VSK Construction?',
       answer:
-        'You can use the contact form, call our demo phone number or send an email using the contact details displayed on this page.'
+        'You can call us at +91 7874152686 or +91 9979206812, or email vskconstruction32@gmail.com.'
     }
   ];
 
@@ -100,7 +108,6 @@ function Contact() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
     setShowPopup(true);
 
     setFormData({
@@ -120,17 +127,17 @@ function Contact() {
 
       <div className="contact-hero">
         <div className="container contact-hero-content">
-          <span className="section-tag">CONTACT INFRAVIO</span>
+          <span className="section-tag">CONTACT VSK CONSTRUCTION</span>
 
           <h1>
             Let's Build Something
-            <span> Great Together</span>
+            <span> Strong Together</span>
           </h1>
 
           <p>
-            Have a construction project in mind? We would love
-            to hear your ideas. Connect with us and let's take
-            the first step towards creating something meaningful.
+            Looking for reliable flooring, road construction or
+            concrete finishing solutions? Get in touch with VSK
+            Construction and let's discuss your project requirements.
           </p>
 
           <a href="#contact-form" className="contact-hero-button">
@@ -148,10 +155,11 @@ function Contact() {
           <div className="contact-section-heading">
             <span className="section-tag">REACH OUT TO US</span>
             <h2>
-              We're Here to <span>Help You</span>
+              Let's Start a <span>Conversation</span>
             </h2>
             <p>
-              Choose your preferred way to connect with our team.
+              Have a project in mind? Connect with our team through
+              your preferred contact method.
             </p>
           </div>
 
@@ -191,40 +199,40 @@ function Contact() {
             </h2>
 
             <p>
-              Every great project begins with a conversation.
-              Share your ideas, requirements or questions with us.
-              Our demo contact form is ready for your enquiry.
+              Every successful project starts with understanding
+              your requirements. Share your project details with
+              VSK Construction and let's discuss the right solution.
             </p>
 
             <div className="contact-form-benefits">
               <div>
                 <CheckCircle size={20} />
-                <span>Personalized project discussion</span>
+                <span>Specialized construction solutions</span>
               </div>
 
               <div>
                 <CheckCircle size={20} />
-                <span>Professional guidance</span>
+                <span>Project-specific discussions</span>
               </div>
 
               <div>
                 <CheckCircle size={20} />
-                <span>Solutions based on your requirements</span>
+                <span>Quality-focused workmanship</span>
               </div>
             </div>
 
             <div className="contact-side-note">
               <MessageCircle size={25} />
               <div>
-                <strong>Have a question?</strong>
-                <p>We're always happy to hear from you.</p>
+                <strong>Need assistance?</strong>
+                <p>Contact our team to discuss your requirements.</p>
               </div>
             </div>
           </div>
 
           <div className="contact-form-box">
-            <h3>Send Us a Message</h3>
-            <p>Fill in the details below to get started.</p>
+            <h3>Send Us an Enquiry</h3>
+            <p>Fill in your project details below.</p>
 
             <form onSubmit={handleSubmit}>
 
@@ -280,25 +288,11 @@ function Contact() {
                     required
                   >
                     <option value="">Select a service</option>
-                    <option value="Residential Construction">
-                      Residential Construction
-                    </option>
-                    <option value="Commercial Construction">
-                      Commercial Construction
-                    </option>
-                    <option value="Architectural Planning">
-                      Architectural Planning
-                    </option>
-                    <option value="Interior & Exterior Design">
-                      Interior & Exterior Design
-                    </option>
-                    <option value="Renovation & Remodeling">
-                      Renovation & Remodeling
-                    </option>
-                    <option value="Project Management">
-                      Project Management
-                    </option>
-                    <option value="Other">Other</option>
+                    {services.map((service) => (
+                      <option value={service} key={service}>
+                        {service}
+                      </option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -309,7 +303,7 @@ function Contact() {
                   type="text"
                   id="contact-subject"
                   name="subject"
-                  placeholder="Enter message subject"
+                  placeholder="Enter enquiry subject"
                   value={formData.subject}
                   onChange={handleChange}
                   required
@@ -321,7 +315,7 @@ function Contact() {
                 <textarea
                   id="contact-message"
                   name="message"
-                  placeholder="Tell us about your project..."
+                  placeholder="Tell us about your project requirements..."
                   rows="5"
                   value={formData.message}
                   onChange={handleChange}
@@ -330,12 +324,13 @@ function Contact() {
               </div>
 
               <button type="submit" className="contact-submit-button">
-                Send Message
+                Submit Enquiry
                 <Send size={17} />
               </button>
 
               <small className="contact-demo-note">
-                Demo form: messages are not sent to an email inbox.
+                This demonstration form does not send enquiries
+                to an email inbox yet.
               </small>
 
             </form>
@@ -355,12 +350,12 @@ function Contact() {
           <div className="contact-project-content">
             <span>HAVE A PROJECT IN MIND?</span>
             <h2>
-              Let's Turn Your Vision
-              Into Reality.
+              Let's Build It
+              Together.
             </h2>
             <p>
-              From initial ideas to thoughtful planning,
-              let's start a conversation about your next project.
+              From industrial flooring to RCC road construction,
+              connect with VSK Construction for your next project.
             </p>
           </div>
 
@@ -382,7 +377,7 @@ function Contact() {
             Frequently Asked <span>Questions</span>
           </h2>
           <p>
-            Find answers to some common questions about our services.
+            Learn more about our construction and flooring services.
           </p>
         </div>
 
@@ -425,45 +420,58 @@ function Contact() {
             <span className="section-tag">OUR LOCATION</span>
 
             <h2>
-              Find Our <span>Office</span>
+              Find <span>VSK Construction</span>
             </h2>
 
             <p>
-              We welcome the opportunity to connect with you.
-              Our demo office location is listed below.
+              Get in touch with our team at our location in
+              Vadodara, Gujarat.
             </p>
 
             <div className="contact-location-detail">
               <MapPin size={24} />
               <div>
-                <strong>Infravio Constructions</strong>
-                <p>
-                  Business Centre,
-                  Ahmedabad, Gujarat, India
-                </p>
+                <strong>VSK Construction</strong>
+                <p>Vitthalnagar - Ranoli, Vadodara, Gujarat, India</p>
               </div>
             </div>
 
             <div className="contact-location-detail">
-              <Clock size={24} />
+              <Phone size={24} />
               <div>
-                <strong>Office Hours</strong>
-                <p>Monday - Saturday: 9:00 AM - 6:00 PM</p>
+                <strong>Contact Numbers</strong>
+                <p>+91 7874152686</p>
+                <p>+91 9979206812</p>
+              </div>
+            </div>
+
+            <div className="contact-location-detail">
+              <Mail size={24} />
+              <div>
+                <strong>Email Address</strong>
+                <p>vskconstruction32@gmail.com</p>
               </div>
             </div>
           </div>
 
           <div className="contact-map-placeholder">
             <MapPin size={55} />
-            <h3>Ahmedabad, Gujarat</h3>
-            <p>Demo office location</p>
-            <span>Location shown for demonstration only</span>
+            <h3>Vitthalnagar - Ranoli</h3>
+            <p>Vadodara, Gujarat, India</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Vitthalnagar+Ranoli+Vadodara+Gujarat"
+              target="_blank"
+              rel="noreferrer"
+            >
+              View on Google Maps
+              <ArrowRight size={16} />
+            </a>
           </div>
 
         </div>
       </div>
 
-      {/* Success Popup */}
+      {/* Enquiry Popup */}
 
       {showPopup && (
         <div
@@ -491,13 +499,13 @@ function Contact() {
             </div>
 
             <h2 id="contact-success-title">
-              Message Sent Successfully!
+              Enquiry Prepared Successfully!
             </h2>
 
             <p>
-              Thank you for contacting Infravio Constructions.
-              We appreciate your interest and look forward
-              to connecting with you.
+              Thank you for your interest in VSK Construction.
+              This is a demonstration form, so your enquiry
+              has not been sent to our team.
             </p>
 
             <button
