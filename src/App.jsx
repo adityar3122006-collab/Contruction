@@ -14,6 +14,7 @@ import ContactPage from './pages/ContactPage';
 function App() {
   return (
     <BrowserRouter>
+
       <Header />
 
       <Routes>
