@@ -2,13 +2,21 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
+  /* Infravio original color theme */
   --navy: #172B42;
   --navy-light: #243D59;
   --orange: #F39A35;
   --white: #FFFFFF;
+
+  /* Supporting colors */
   --light-bg: #F5F7FA;
   --text: #263445;
   --muted: #687789;
+  --border: #E5EAF0;
+
+  /* Shared effects */
+  --shadow: 0 8px 25px rgba(23, 43, 66, 0.08);
+  --transition: all 0.3s ease;
 }
 
 * {
@@ -19,12 +27,15 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 90px;
 }
 
 body {
   font-family: 'Manrope', sans-serif;
   color: var(--text);
   background: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
 }
 
 a {
@@ -34,12 +45,18 @@ a {
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
 button {
   cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 .container {
@@ -49,4 +66,9 @@ button {
 
 .section-padding {
   padding: 90px 0;
+}
+
+::selection {
+  background: var(--orange);
+  color: var(--white);
 }
