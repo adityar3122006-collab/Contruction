@@ -1,165 +1,223 @@
 
 import React from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, CheckCircle } from 'lucide-react';
 import './Services.css';
 
 function Services() {
   const services = [
     {
       id: 1,
-      title: 'Residential Construction',
+      title: 'Trimix Flooring',
+      subtitle: 'Strong. Smooth. Durable.',
       description:
-        'We create comfortable, modern and durable residential spaces designed around your lifestyle.',
+        'We provide high-quality Trimix flooring solutions for industrial and commercial spaces. Our process helps create strong, level and durable concrete floors suitable for demanding operations.',
       image:
-        'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=85',
+        '/Trimix.png',
       features: [
-        'Custom Home Construction',
-        'Villa & Bungalow Development',
-        'Structural Planning & Execution',
-        'Quality Material Selection',
-        'Interior & Exterior Finishing',
-        'On-Time Project Delivery',
+        'Industrial Concrete Flooring',
+        'Power Floated Surface Finish',
+        'Vacuum Dewatering Process',
+        'Improved Floor Strength',
+        'Smooth and Level Surfaces',
+        'Durable Floor Finishing',
       ],
     },
     {
       id: 2,
-      title: 'Commercial Construction',
+      title: 'RCC Road Construction',
+      subtitle: 'Built for Long-Term Performance.',
       description:
-        'Professional construction solutions for offices, commercial buildings and business spaces.',
+        'We specialize in RCC road construction, delivering reinforced concrete road surfaces designed to handle regular traffic and heavy-duty usage with reliable construction practices.',
       image:
-        'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=900&q=85',
+        '/RCC.png',
       features: [
-        'Office Building Construction',
-        'Retail & Showroom Development',
-        'Commercial Space Planning',
-        'Structural & Civil Works',
-        'Safety & Quality Management',
-        'End-to-End Project Execution',
+        'Reinforced Concrete Roads',
+        'Industrial Road Construction',
+        'Concrete Surface Preparation',
+        'Reinforcement and Concreting',
+        'Quality Concrete Finishing',
+        'Durable Road Surfaces',
       ],
     },
     {
       id: 3,
-      title: 'Architectural Planning',
+      title: 'Laser Finishing',
+      subtitle: 'Precision in Every Surface.',
       description:
-        'Thoughtful planning and design solutions that combine functionality, creativity and quality.',
+        'Our laser finishing solutions help achieve accurate floor levels and smooth concrete surfaces using advanced laser-guided equipment for industrial flooring applications.',
       image:
-        'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=85',
+        '/Laser.png',
       features: [
-        'Concept Development',
-        '2D Floor Plan Design',
-        '3D Architectural Visualization',
-        'Space Optimization',
-        'Structural Coordination',
-        'Detailed Project Planning',
+        'Laser-Guided Floor Levelling',
+        'Precision Surface Finishing',
+        'Accurate Floor Levels',
+        'Large Area Concrete Finishing',
+        'Consistent Surface Quality',
+        'Industrial Flooring Applications',
       ],
     },
     {
       id: 4,
-      title: 'Interior & Exterior Design',
+      title: 'Groove Cutting',
+      subtitle: 'Accuracy That Makes a Difference.',
       description:
-        'Beautiful interior and exterior spaces with attention to detail, finish and aesthetics.',
+        'We offer professional groove cutting services for concrete floors and roads. Properly planned cutting helps create joints that accommodate concrete movement and help control random cracking.',
       image:
-        'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85',
+        '/Groove.png',
       features: [
-        'Residential Interior Design',
-        'Commercial Interior Design',
-        'Exterior Facade Design',
-        'Lighting & Color Planning',
-        'Material & Finish Selection',
-        'Space Styling & Optimization',
+        'Concrete Groove Cutting',
+        'Floor Joint Cutting',
+        'Road Joint Cutting',
+        'Accurate Cutting Alignment',
+        'Controlled Cutting Depth',
+        'Industrial Surface Applications',
       ],
     },
     {
       id: 5,
-      title: 'Renovation & Remodeling',
+      title: 'Epoxy Flooring',
+      subtitle: 'Protection with a Premium Finish.',
       description:
-        'Transform existing spaces with renovation and remodeling solutions tailored to your needs.',
+        'We provide epoxy flooring solutions for commercial and industrial environments. Epoxy coatings create seamless surfaces with a clean appearance and protection suited to the selected application.',
       image:
-        'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85',
+        '/Epoxy.png',
       features: [
-        'Home Renovation',
-        'Office Remodeling',
-        'Structural Repairs & Upgrades',
-        'Kitchen & Bathroom Remodeling',
-        'Flooring & Painting',
-        'Modern Space Transformations',
+        'Industrial Epoxy Flooring',
+        'Commercial Floor Coatings',
+        'Surface Preparation',
+        'Seamless Floor Finishes',
+        'Decorative Epoxy Options',
+        'Protective Floor Coatings',
       ],
     },
     {
       id: 6,
-      title: 'Project Management',
+      title: 'VDF Flooring',
+      subtitle: 'Engineered for Strength and Durability.',
       description:
-        'Organized project coordination focused on planning, execution, quality and timely delivery.',
+        'We undertake VDF flooring work using the vacuum dewatering process to reduce excess water from freshly laid concrete and help achieve dense, durable industrial floor surfaces.',
       image:
-        'https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=900&q=85',
+        '/VDF.png',
       features: [
-        'Project Planning & Scheduling',
-        'Budget & Cost Management',
-        'Contractor Coordination',
-        'Quality Control & Inspections',
-        'Progress Monitoring',
-        'Timely Project Completion',
+        'Vacuum Dewatered Flooring',
+        'Industrial Concrete Floors',
+        'Concrete Surface Preparation',
+        'Dense Concrete Finishing',
+        'Durable Floor Construction',
+        'Quality Surface Treatment',
       ],
     },
   ];
 
   return (
-    <section className="services-section section-padding" id="services">
-      <div className="container">
-        <div className="services-heading">
-          <span className="section-tag">WHAT WE DO</span>
+    <>
+      {/* SERVICES HERO */}
+      <section className="services-hero">
+        <div className="services-hero-overlay"></div>
 
-          <h2>
-            Our Professional <span>Services</span>
-          </h2>
+        <div className="container services-hero-content">
+          <span>WHAT WE DO</span>
+
+          <h1>
+            Our <span>Services</span>
+          </h1>
 
           <p>
-            From concept to completion, we provide construction
-            solutions designed to turn your vision into reality.
+            Specialized flooring, road construction and concrete
+            finishing solutions built around quality, precision
+            and performance.
           </p>
-        </div>
 
-        <div className="services-grid">
-          {services.map((service) => (
-            <div className="service-card" key={service.id}>
-              <div className="service-image">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  loading="lazy"
-                />
-              </div>
-
-              <div className="service-content">
-                <h3>{service.title}</h3>
-
-                <p>{service.description}</p>
-
-                <ul className="service-features">
-                  {service.features.map((feature, index) => (
-                    <li key={index}>{feature}</li>
-                  ))}
-                </ul>
-
-                <a href="#contact" className="service-link">
-                  Learn More
-                  <ArrowUpRight size={17} />
-                </a>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        <div className="services-bottom">
-          <p>Have a construction project in mind?</p>
-
-          <a href="#contact">
-            Let's Discuss Your Project
+          <a href="#services" className="services-hero-button">
+            Explore Our Services
             <ArrowUpRight size={18} />
           </a>
         </div>
-      </div>
-    </section>
+      </section>
+
+      {/* SERVICES INTRODUCTION AND CARDS */}
+      <section className="services-section section-padding" id="services">
+        <div className="container">
+
+          <div className="services-heading">
+            <span className="section-tag">OUR EXPERTISE</span>
+
+            <h2>
+              Specialized Construction <span>Solutions</span>
+            </h2>
+
+            <p>
+              At VSK Construction, we focus on delivering dependable
+              concrete flooring, road construction and surface
+              finishing solutions. Our services are designed to meet
+              the practical requirements of industrial and commercial
+              projects.
+            </p>
+          </div>
+
+          <div className="services-grid">
+            {services.map((service) => (
+              <div className="service-card" key={service.id}>
+
+                <div className="service-image">
+                  <img
+                    src={service.image}
+                    alt={service.title}
+                    loading="lazy"
+                  />
+
+                  <span className="service-number">
+                    0{service.id}
+                  </span>
+                </div>
+
+                <div className="service-content">
+
+                  <span className="service-subtitle">
+                    {service.subtitle}
+                  </span>
+
+                  <h3>{service.title}</h3>
+
+                  <p>{service.description}</p>
+
+                  <ul className="service-features">
+                    {service.features.map((feature, index) => (
+                      <li key={index}>
+                        <CheckCircle size={16} />
+                        <span>{feature}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <a href="/contact" className="service-link">
+                    Enquire Now
+                    <ArrowUpRight size={17} />
+                  </a>
+
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* BOTTOM CTA */}
+          <div className="services-bottom">
+            <div>
+              <span>LET'S BUILD SOMETHING STRONG</span>
+              <p>
+                Have a flooring or construction project in mind?
+              </p>
+            </div>
+
+            <a href="/contact">
+              Discuss Your Project
+              <ArrowUpRight size={18} />
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </>
   );
 }
 

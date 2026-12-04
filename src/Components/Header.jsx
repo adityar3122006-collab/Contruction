@@ -11,36 +11,43 @@ function Header() {
     { name: 'Home', link: '/' },
     { name: 'About', link: '/about' },
     { name: 'Services', link: '/services' },
-    { name: 'Why Choose Us', link: '/why-choose-us' },
     { name: 'Blogs', link: '/blogs' },
     { name: 'Contact', link: '/contact' }
   ];
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
 
   return (
     <header className="header">
       <div className="container header-container">
 
-        {/* Company Logo */}
+        {/* VSK Company Logo */}
         <Link
           to="/"
           className="logo"
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMenu}
+          aria-label="VSK Construction Home"
         >
           <img
-            src="/Infravio.png"
-            alt="Infravio Constructions"
+            src="/VSK.png"
+            alt="VSK Construction"
             className="logo-image"
           />
         </Link>
 
         {/* Navigation */}
-        <nav className={menuOpen ? 'nav active' : 'nav'}>
+        <nav
+          className={menuOpen ? 'nav active' : 'nav'}
+          id="main-navigation"
+        >
           {navLinks.map((item) => (
             <NavLink
               key={item.name}
               to={item.link}
               end={item.link === '/'}
-              onClick={() => setMenuOpen(false)}
+              onClick={closeMenu}
             >
               {item.name}
             </NavLink>
@@ -51,7 +58,7 @@ function Header() {
         <Link
           to="/contact"
           className="header-contact"
-          onClick={() => setMenuOpen(false)}
+          onClick={closeMenu}
         >
           <Phone size={16} />
           <span>Get In Touch</span>
@@ -59,11 +66,14 @@ function Header() {
 
         {/* Mobile Menu Button */}
         <button
+          type="button"
           className="menu-button"
           onClick={() => setMenuOpen(!menuOpen)}
-          aria-label="Toggle navigation"
+          aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menuOpen}
+          aria-controls="main-navigation"
         >
-          {menuOpen ? <X /> : <Menu />}
+          {menuOpen ? <X size={25} /> : <Menu size={25} />}
         </button>
 
       </div>

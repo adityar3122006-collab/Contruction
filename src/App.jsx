@@ -3,12 +3,13 @@ import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
 import Header from './components/Header';
-import Footer from './Components/Footer';
+import Footer from './components/Footer';
 
-import HomePage from './Pages/HomePage';
-import AboutPage from './Pages/AboutPage';
-import ServicesPage from './Pages/ServicesPage';
-import ContactPage from './Pages/ContactPage';
+import HomePage from './pages/HomePage';
+import AboutPage from './pages/AboutPage';
+import ServicesPage from './pages/ServicesPage';
+import BlogsPage from './pages/BlogsPage';
+import ContactPage from './pages/ContactPage';
 
 function App() {
   return (
@@ -19,10 +20,11 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/services" element={<ServicesPage />} />
+         <Route path="/blogs" element={<BlogsPage />} />
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
 
-      <Footer />  
+      <Footer />
     </BrowserRouter>
   );
 }

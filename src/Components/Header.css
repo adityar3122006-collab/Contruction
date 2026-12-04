@@ -5,11 +5,11 @@
 
 .header {
   width: 100%;
-  background: #fff;
+  background: var(--white);
   position: sticky;
   top: 0;
   z-index: 1000;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 15px rgba(23, 43, 66, 0.07);
   animation: headerSlideDown 0.7s ease both;
 }
 
@@ -26,7 +26,6 @@
 .logo {
   display: flex;
   align-items: center;
-  text-decoration: none;
   flex-shrink: 0;
 }
 
@@ -56,18 +55,10 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--navy);
-  text-decoration: none;
   transition: color 0.3s ease;
 }
 
-/* Hover */
-
-.nav a:hover {
-  color: var(--orange);
-}
-
-/* Active page */
-
+.nav a:hover,
 .nav a.active {
   color: var(--orange);
 }
@@ -88,6 +79,7 @@
   transition: transform 0.3s ease;
 }
 
+.nav a:hover::after,
 .nav a.active::after {
   transform: scaleX(1);
 }
@@ -97,15 +89,17 @@
 .header-contact {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   background: var(--orange);
-  color: white;
+  color: var(--white);
   padding: 13px 18px;
   border-radius: 5px;
   font-size: 13px;
   font-weight: 700;
-  text-decoration: none;
-  transition: transform 0.3s ease, box-shadow 0.3s ease,
+  white-space: nowrap;
+  transition: transform 0.3s ease,
+    box-shadow 0.3s ease,
     background 0.3s ease;
 }
 
@@ -123,33 +117,60 @@
   background: transparent;
   color: var(--navy);
   cursor: pointer;
+  padding: 7px;
+  border-radius: 5px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.menu-button:hover {
+  background: var(--light-bg);
+  color: var(--orange);
+}
+
+/* KEYBOARD ACCESSIBILITY */
+
+.nav a:focus-visible,
+.header-contact:focus-visible,
+.logo:focus-visible,
+.menu-button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 4px;
 }
 
 /* =================================
    RESPONSIVE DESIGN
 ================================= */
 
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
+  .header-container {
+    gap: 15px;
+  }
+
+  .logo-image {
+    width: 165px;
+  }
+
   .nav {
-    gap: 13px;
+    gap: 16px;
   }
 
   .nav a {
-    font-size: 11px;
+    font-size: 12px;
   }
 
   .header-contact {
-    padding: 11px;
+    padding: 12px 14px;
+    font-size: 12px;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 760px) {
   .header-container {
     min-height: 72px;
   }
 
   .logo-image {
-    width: 145px;
+    width: 150px;
     height: 55px;
   }
 
@@ -159,24 +180,27 @@
     top: 72px;
     left: 0;
     width: 100%;
-    padding: 22px 5%;
-    background: white;
+    padding: 20px 5% 25px;
+    background: var(--white);
     flex-direction: column;
     align-items: flex-start;
-    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+    gap: 17px;
+    box-shadow: 0 8px 18px rgba(23, 43, 66, 0.10);
+    border-top: 1px solid var(--border);
   }
 
   .nav.active {
     display: flex;
+    animation: menuSlideDown 0.25s ease both;
   }
 
   .nav a {
     font-size: 14px;
-    padding: 7px 0;
+    padding: 3px 0;
   }
 
   .nav a::after {
-    bottom: 0;
+    bottom: -4px;
   }
 
   .header-contact {
@@ -184,7 +208,9 @@
   }
 
   .menu-button {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -214,18 +240,34 @@
   }
 }
 
-/* Accessibility */
+@keyframes menuSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   REDUCED MOTION
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .header,
-  .logo-image {
+  .logo-image,
+  .nav.active {
     animation: none;
   }
 
   .nav a,
   .nav a::after,
   .header-contact,
-  .logo-image {
+  .logo-image,
+  .menu-button {
     transition: none;
   }
 }
