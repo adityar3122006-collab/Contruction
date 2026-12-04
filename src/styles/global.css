@@ -72,3 +72,12 @@ img {
   background: var(--orange);
   color: var(--white);
 }
+
+html {
+  scroll-behavior: smooth;
+}
+
+section,
+.page-section {
+  scroll-margin-top: 100px;
+}

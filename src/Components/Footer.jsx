@@ -85,6 +85,7 @@ function Footer() {
           <Link to="/"><ArrowUpRight size={14} /> Home</Link>
           <Link to="/about"><ArrowUpRight size={14} /> About Us</Link>
           <Link to="/services"><ArrowUpRight size={14} /> Our Services</Link>
+           <Link to="/blogs"><ArrowUpRight size={14} /> Blogs</Link>
           <Link to="/contact"><ArrowUpRight size={14} /> Contact Us</Link>
         </div>
 
