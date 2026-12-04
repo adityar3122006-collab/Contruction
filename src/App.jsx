@@ -2,13 +2,13 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
-import Header from './components/Header';
-import Footer from './components/Footer';
+import Header from './Components/Header';
+import Footer from './Components/Footer';
 
-import HomePage from './pages/HomePage';
+import HomePage from './Pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import ServicesPage from './pages/ServicesPage';
-import BlogsPage from './pages/BlogsPage';
+import BlogsPage from './Pages/BlogsPage';
 import ContactPage from './pages/ContactPage';
 
 function App() {
