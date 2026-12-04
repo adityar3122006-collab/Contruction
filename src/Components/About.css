@@ -1,7 +1,18 @@
+/* =========================================
+   VSK CONSTRUCTION - ABOUT PAGE
+   Theme: Navy, Orange & White
+========================================= */
+
 .about-section {
-  background: #FFFFFF;
+  width: 100%;
+  background: var(--white);
+  overflow: hidden;
   animation: aboutFadeIn 0.8s ease both;
 }
+
+/* =========================================
+   ABOUT INTRODUCTION
+========================================= */
 
 .about-wrapper {
   display: grid;
@@ -23,15 +34,18 @@
   width: 100%;
   height: 485px;
   border-radius: 8px;
-  background-image:
-    linear-gradient(
-      rgba(23, 43, 66, 0.08),
-      rgba(23, 43, 66, 0.08)
-    ),
-    url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1000&q=85');
+  background-image: url('/VSKAbout.png');
   background-size: cover;
   background-position: center;
-  transition: transform 0.5s ease;
+
+  transition: transform 0.7s ease, filter 0.7s ease;
+  transform: scale(1);
+}
+
+/* Smooth zoom on mouse hover */
+.about-image-area:hover .about-main-image {
+  transform: scale(1.07);
+  filter: brightness(1.08);
 }
 
 .about-image-area:hover .about-main-image {
@@ -43,7 +57,7 @@
   left: 0;
   bottom: 0;
   background: var(--navy);
-  color: #FFFFFF;
+  color: var(--white);
   padding: 22px 30px;
   border-left: 5px solid var(--orange);
   animation: aboutFadeUp 0.9s ease 0.4s both;
@@ -73,7 +87,7 @@
   align-items: center;
   justify-content: center;
   background: var(--orange);
-  color: #FFFFFF;
+  color: var(--white);
   border-radius: 8px;
   animation: aboutPop 0.7s ease 0.5s both;
   transition: transform 0.3s ease;
@@ -94,7 +108,9 @@
   letter-spacing: 1px;
 }
 
-/* About Content */
+/* =========================================
+   ABOUT CONTENT
+========================================= */
 
 .about-content {
   animation: aboutSlideRight 1s ease both;
@@ -129,14 +145,16 @@
   color: var(--muted);
   font-size: 14px;
   line-height: 1.9;
-  margin-bottom: 25px;
+  margin-bottom: 20px;
 }
+
+/* Highlights */
 
 .about-highlights {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 17px;
-  margin-bottom: 30px;
+  margin: 25px 0 30px;
 }
 
 .about-highlight {
@@ -159,396 +177,33 @@
   color: var(--orange);
 }
 
+/* About Button */
+
 .about-button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   padding: 15px 22px;
   background: var(--navy);
-  color: #FFFFFF;
+  color: var(--white);
   border-radius: 4px;
   font-size: 13px;
   font-weight: 800;
-  transition: 0.3s;
+  text-decoration: none;
+  transition: 0.3s ease;
 }
 
 .about-button:hover {
   background: var(--orange);
+  color: var(--white);
   transform: translateY(-3px);
   box-shadow: 0 7px 18px rgba(243, 154, 53, 0.25);
 }
 
-/* Values */
-
-.about-stats {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin-top: 75px;
-  background: var(--light-bg);
-  border-radius: 8px;
-  padding: 30px;
-  gap: 20px;
-  animation: aboutFadeUp 1s ease 0.3s both;
-}
-
-.about-stat-card {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  transition: transform 0.3s ease;
-}
-
-.about-stat-card:hover {
-  transform: translateY(-5px);
-}
-
-.about-stat-icon {
-  width: 52px;
-  height: 52px;
-  flex-shrink: 0;
-  display: grid;
-  place-items: center;
-  background: #FFF0DF;
-  color: var(--orange);
-  border-radius: 7px;
-  transition: transform 0.3s ease;
-}
-
-.about-stat-card:hover .about-stat-icon {
-  transform: rotate(-6deg);
-}
-
-.about-stat-card strong {
-  display: block;
-  font-size: 23px;
-  color: var(--navy);
-}
-
-.about-stat-card p {
-  font-size: 12px;
-  color: var(--muted);
-  font-weight: 700;
-}
-
-/* Animations */
-
-@keyframes aboutFadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes aboutFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes aboutSlideLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes aboutSlideRight {
-  from {
-    opacity: 0;
-    transform: translateX(35px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes aboutPop {
-  from {
-    opacity: 0;
-    transform: scale(0.7);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* Responsive */
-
-@media (max-width: 900px) {
-  .about-wrapper {
-    gap: 35px;
-  }
-
-  .about-stats {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 650px) {
-  .about-wrapper {
-    grid-template-columns: 1fr;
-  }
-
-  .about-image-area {
-    min-height: 390px;
-  }
-
-  .about-main-image {
-    height: 360px;
-  }
-
-  .about-highlights {
-    grid-template-columns: 1fr;
-  }
-
-  .about-stats {
-    grid-template-columns: 1fr;
-    padding: 25px;
-    margin-top: 45px;
-  }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-  .about-section,
-  .about-image-area,
-  .about-image-label,
-  .about-experience,
-  .about-content,
-  .about-stats {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  .about-main-image,
-  .about-highlight,
-  .about-button,
-  .about-stat-card,
-  .about-stat-icon,
-  .about-experience {
-    transition: none;
-  }
-}
-
-
-/* =================================
-   ABOUT - MISSION, VISION & APPROACH
-================================= */
-
-.about-details {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 25px;
-  margin-top: 65px;
-}
-
-.about-detail-card {
-  background: #F5F7FA;
-  padding: 28px 25px;
-  border-bottom: 3px solid var(--orange);
-  border-radius: 6px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.about-detail-card:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 12px 28px rgba(23, 43, 66, 0.1);
-}
-
-.about-detail-number {
-  display: inline-block;
-  color: var(--orange);
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 15px;
-}
-
-.about-detail-card h3 {
-  color: var(--navy);
-  font-size: 19px;
-  font-weight: 800;
-  margin-bottom: 12px;
-}
-
-.about-detail-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-
-/* =================================
-   STATISTICS SECTION
-================================= */
-
-.about-metrics {
-  width: 100%;
-  margin-top: 75px;
-  padding: 70px 0 80px;
-  background: #172B42;
-  position: relative;
-  overflow: hidden;
-}
-
-.about-metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
-}
-
-.about-metric-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 12px;
-  animation: metricFadeUp 0.8s ease both;
-}
-
-.about-metric-card:nth-child(1) {
-  animation-delay: 0.1s;
-}
-
-.about-metric-card:nth-child(2) {
-  animation-delay: 0.25s;
-}
-
-.about-metric-card:nth-child(3) {
-  animation-delay: 0.4s;
-}
-
-.about-metric-card:nth-child(4) {
-  animation-delay: 0.55s;
-}
-
-/* Orange outline icons */
-
-.about-metric-icon {
-  color: #F39A35;
-  min-height: 85px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: transform 0.35s ease, color 0.35s ease;
-}
-
-.about-metric-card:hover .about-metric-icon {
-  transform: translateY(-7px);
-  color: #FFFFFF;
-}
-
-/* Animated white numbers */
-
-.about-metric-number strong {
-  color: #FFFFFF;
-  font-size: 54px;
-  line-height: 1.2;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-/* Orange labels */
-
-.about-metric-card p {
-  color: #F39A35;
-  font-size: 16px;
-  font-weight: 800;
-  margin-top: 5px;
-  letter-spacing: 0.3px;
-}
-
-/* Statistics animation */
-
-@keyframes metricFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(25px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-/* Tablet */
-
-@media (max-width: 900px) {
-  .about-metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 45px;
-  }
-
-  .about-metric-number strong {
-    font-size: 46px;
-  }
-}
-
-/* Mobile */
-
-@media (max-width: 600px) {
-  .about-metrics {
-    margin-top: 50px;
-    padding: 45px 0;
-  }
-
-  .about-metrics-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 35px 15px;
-  }
-
-  .about-metric-icon {
-    min-height: 60px;
-  }
-
-  .about-metric-icon svg {
-    width: 45px;
-    height: 45px;
-  }
-
-  .about-metric-number strong {
-    font-size: 36px;
-  }
-
-  .about-metric-card p {
-    font-size: 10px;
-  }
-}
-
-/* Accessibility */
-
-@media (prefers-reduced-motion: reduce) {
-  .about-metric-card {
-    animation: none;
-    opacity: 1;
-    transform: none;
-  }
-
-  .about-metric-icon {
-    transition: none;
-  }
-}
-
-
-/* =================================
-   WHO WE ARE SECTION
-================================= */
+/* =========================================
+   WHO WE ARE
+========================================= */
 
 .about-who-we-are {
   display: grid;
@@ -589,14 +244,14 @@
   margin-bottom: 15px;
 }
 
-/* =================================
-   WHY CHOOSE INFRAVIO
-================================= */
+/* =========================================
+   WHY CHOOSE VSK
+========================================= */
 
 .about-strengths {
   margin-top: 75px;
   padding: 65px 45px;
-  background: #F5F7FA;
+  background: var(--light-bg);
   border-radius: 8px;
 }
 
@@ -623,7 +278,7 @@
 }
 
 .about-strength-card {
-  background: #FFFFFF;
+  background: var(--white);
   padding: 28px 20px;
   border-radius: 6px;
   border-bottom: 3px solid transparent;
@@ -650,13 +305,14 @@
 
 .about-strength-card:hover .about-strength-icon {
   background: var(--navy);
-  color: #FFFFFF;
+  color: var(--white);
 }
 
 .about-strength-card h3 {
   color: var(--navy);
   font-size: 17px;
   font-weight: 800;
+  line-height: 1.4;
   margin-bottom: 12px;
 }
 
@@ -666,107 +322,326 @@
   line-height: 1.8;
 }
 
-/* =================================
-   OUR COMMITMENT SECTION
-================================= */
+/* =========================================
+   CUSTOMER SERVICE & INTEGRITY
+========================================= */
 
-.about-commitment {
+.about-details {
   display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  gap: 55px;
-  align-items: center;
-  margin-top: 85px;
-  padding: 55px 0;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 25px;
+  margin-top: 65px;
 }
 
-.about-commitment-content h2 {
+.about-detail-card {
+  background: var(--light-bg);
+  padding: 32px 28px;
+  border-bottom: 3px solid var(--orange);
+  border-radius: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.about-detail-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 12px 28px rgba(23, 43, 66, 0.1);
+}
+
+.about-detail-number {
+  display: flex;
+  align-items: center;
+  color: var(--orange);
   margin-bottom: 18px;
 }
 
-.about-commitment-content > p {
+.about-detail-card h3 {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.about-detail-card p {
   color: var(--muted);
-  font-size: 14px;
-  line-height: 1.9;
-  margin-bottom: 25px;
+  font-size: 13px;
+  line-height: 1.8;
 }
 
-.about-commitment-list {
+/* =========================================
+   OUR SPECIALISED SERVICES
+========================================= */
+
+.about-metrics {
+  width: 100%;
+  margin-top: 75px;
+  padding: 75px 0;
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+
+.about-metrics .about-strengths-heading {
+  max-width: 650px;
+  margin: 0 auto 45px;
+  text-align: center;
+}
+
+.about-metrics .about-strengths-heading .section-tag {
+  color: var(--orange);
+}
+
+.about-metrics .about-strengths-heading h2 {
+  color: var(--white);
+}
+
+.about-metrics-grid {
   display: grid;
-  gap: 15px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
 }
 
-.about-commitment-visual {
-  min-height: 300px;
-  padding: 40px;
+.about-metric-card {
+  min-height: 250px;
+  padding: 30px 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: var(--navy);
-  color: #FFFFFF;
-  border-radius: 8px;
-  border-bottom: 5px solid var(--orange);
-  transition: transform 0.3s ease;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 3px solid var(--orange);
+  border-radius: 7px;
+  animation: metricFadeUp 0.8s ease both;
+  transition: transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
-.about-commitment-visual:hover {
-  transform: translateY(-6px);
+.about-metric-card:nth-child(1) {
+  animation-delay: 0.1s;
 }
 
-.about-commitment-icon {
-  width: 100px;
-  height: 100px;
-  display: grid;
-  place-items: center;
-  background: rgba(243, 154, 53, 0.13);
+.about-metric-card:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.about-metric-card:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+.about-metric-card:nth-child(4) {
+  animation-delay: 0.4s;
+}
+
+.about-metric-card:nth-child(5) {
+  animation-delay: 0.5s;
+}
+
+.about-metric-card:nth-child(6) {
+  animation-delay: 0.6s;
+}
+
+.about-metric-card:hover {
+  transform: translateY(-7px);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Service Icon */
+
+.about-metric-icon {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   color: var(--orange);
-  border-radius: 50%;
-  margin-bottom: 22px;
+  transition: transform 0.35s ease;
 }
 
-.about-commitment-visual h3 {
-  font-size: 22px;
+.about-metric-card:hover .about-metric-icon {
+  transform: translateY(-5px);
+}
+
+/* Service Title */
+
+.about-metric-card h3.about-metric-number {
+  color: var(--white);
+  font-size: 20px;
   font-weight: 800;
-  margin-bottom: 12px;
+  line-height: 1.4;
+  min-height: auto;
+  margin: 0;
 }
 
-.about-commitment-visual p {
+/* Service Description */
+
+.about-metric-card p {
   color: #D8E0E9;
   font-size: 13px;
-  line-height: 1.8;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0;
+  margin: 0;
 }
 
-/* =================================
-   RESPONSIVE NEW SECTIONS
-================================= */
+/* View Services Button */
 
-@media (max-width: 900px) {
-  .about-who-we-are {
-    grid-template-columns: 1fr;
-    gap: 25px;
-    margin-top: 60px;
+.about-services-cta {
+  display: flex;
+  justify-content: center;
+  margin-top: 45px;
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes aboutFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes aboutFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes aboutSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aboutSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes aboutPop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes metricFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1000px) {
+  .about-wrapper {
+    gap: 35px;
   }
 
   .about-strengths-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .about-commitment {
-    grid-template-columns: 1fr;
+  .about-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-who-we-are {
     gap: 30px;
   }
 }
 
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
 @media (max-width: 650px) {
-  .about-details {
+  .about-wrapper {
     grid-template-columns: 1fr;
-    margin-top: 40px;
+    gap: 35px;
+  }
+
+  .about-image-area {
+    min-height: 390px;
+  }
+
+  .about-main-image {
+    height: 360px;
+  }
+
+  .about-image-label {
+    padding: 18px 20px;
+  }
+
+  .about-image-label span {
+    font-size: 18px;
+  }
+
+  .about-experience {
+    width: 90px;
+    height: 90px;
+  }
+
+  .about-experience strong {
+    font-size: 30px;
+  }
+
+  .about-experience span {
+    font-size: 8px;
+  }
+
+  .about-content h2 {
+    font-size: 30px;
+  }
+
+  .about-highlights {
+    grid-template-columns: 1fr;
+    gap: 13px;
   }
 
   .about-who-we-are {
-    margin-top: 45px;
-    padding: 30px 0;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin-top: 50px;
+    padding: 35px 0;
   }
 
   .about-strengths {
@@ -776,29 +651,109 @@
 
   .about-strengths-grid {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .about-commitment {
-    margin-top: 45px;
-    padding: 30px 0;
+  .about-details {
+    grid-template-columns: 1fr;
+    margin-top: 40px;
+    gap: 18px;
   }
 
-  .about-commitment-visual {
-    min-height: 250px;
-    padding: 30px 20px;
+  .about-detail-card {
+    padding: 25px 22px;
+  }
+
+  .about-metrics {
+    margin-top: 50px;
+    padding: 50px 0;
+  }
+
+  .about-metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .about-metric-card {
+    min-height: 230px;
+    padding: 22px 12px;
+    gap: 12px;
+  }
+
+  .about-metric-icon {
+    min-height: 50px;
+  }
+
+  .about-metric-icon svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .about-metric-card h3.about-metric-number {
+    font-size: 16px;
+  }
+
+  .about-metric-card p {
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .about-metrics .about-strengths-heading {
+    margin-bottom: 30px;
+  }
+
+  .about-services-cta {
+    margin-top: 30px;
   }
 }
 
-/* =================================
-   REDUCED MOTION ACCESSIBILITY
-================================= */
+/* =========================================
+   SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+  .about-metrics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-metric-card {
+    min-height: 200px;
+  }
+
+  .about-image-label span {
+    font-size: 15px;
+  }
+
+  .about-content h2 {
+    font-size: 27px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY - REDUCED MOTION
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
+  .about-section,
+  .about-image-area,
+  .about-image-label,
+  .about-experience,
+  .about-content,
+  .about-metric-card {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .about-main-image,
+  .about-highlight,
+  .about-button,
   .about-detail-card,
   .about-strength-card,
   .about-strength-icon,
-  .about-commitment-visual {
+  .about-metric-card,
+  .about-metric-icon,
+  .about-experience {
     transition: none;
-    transform: none;
   }
 }

@@ -1,157 +1,103 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   CheckCircle,
-  House,
-  HardHat,
-  Clock,
-  Globe,
-  Target,
-  Lightbulb,
+  Award,
+  Handshake,
   ShieldCheck,
   Users,
-  Ruler,
-  Handshake
+  Clock,
+  Layers,
+  Route,
+  ScanLine,
+  Grid3X3,
+  PaintBucket,
+  HardHat,
+  Target
 } from 'lucide-react';
 
 import './About.css';
 
-// Animated number counter
-function AnimatedNumber({ target }) {
-  const [count, setCount] = useState(0);
-  const numberRef = useRef(null);
-
-  useEffect(() => {
-    const element = numberRef.current;
-    if (!element) return;
-
-    let frameId;
-    let startTime = null;
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          const duration = 1800;
-
-          const animate = (timestamp) => {
-            if (!startTime) startTime = timestamp;
-
-            const progress = Math.min(
-              (timestamp - startTime) / duration,
-              1
-            );
-
-            setCount(Math.floor(progress * target));
-
-            if (progress < 1) {
-              frameId = requestAnimationFrame(animate);
-            } else {
-              setCount(target);
-            }
-          };
-
-          frameId = requestAnimationFrame(animate);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.4 }
-    );
-
-    observer.observe(element);
-
-    return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frameId);
-    };
-  }, [target]);
-
-  return (
-    <strong ref={numberRef}>
-      {count.toLocaleString('en-US')}
-    </strong>
-  );
-}
-
 function About() {
-  const highlights = [
-    'Quality-focused construction solutions',
-    'Professional and skilled team',
-    'Modern planning and execution',
-    'Commitment to client satisfaction'
-  ];
-
-  const companyDetails = [
+  const reasons = [
     {
-      title: 'Our Mission',
+      icon: Award,
+      title: 'Unmatched Expertise',
       description:
-        'To deliver dependable construction solutions through quality workmanship, responsible planning and a commitment to our clients.'
+        'Our team of skilled engineers and technicians brings years of hands-on experience in construction and flooring solutions.'
     },
-    {
-      title: 'Our Vision',
-      description:
-        'To create lasting spaces that inspire confidence, support growth and contribute positively to the communities around us.'
-    },
-    {
-      title: 'Our Approach',
-      description:
-        'We bring together thoughtful design, organized execution and attention to detail at every stage of a project.'
-    }
-  ];
-
-  const strengths = [
     {
       icon: ShieldCheck,
-      title: 'Quality & Reliability',
+      title: 'Superior Quality & Durability',
       description:
-        'We believe quality is the foundation of every successful project. Our focus is on dependable solutions and careful attention to detail.'
+        'We use advanced technology and quality materials to create strong, smooth and long-lasting surfaces.'
+    },
+    {
+      icon: Clock,
+      title: 'On-Time Project Completion',
+      description:
+        'We value your time and focus on efficient project execution without compromising on quality.'
     },
     {
       icon: Users,
-      title: 'Client-Centered Service',
+      title: 'Client-Centric Approach',
       description:
-        'Every project starts with understanding the client’s requirements, expectations and vision.'
+        'We work closely with clients to understand their needs and deliver solutions suited to their project requirements.'
+    }
+  ];
+
+  const specialties = [
+    {
+      icon: Layers,
+      title: 'Trimix Work',
+      description:
+        'Trimix Work is a durable concrete flooring method using vacuum dewatering for strength, smoothness and low maintenance.'
     },
     {
-      icon: Ruler,
-      title: 'Planning & Precision',
+      icon: Route,
+      title: 'RCC Road with Material',
       description:
-        'Thoughtful planning and organized execution help create functional spaces and smoother project experiences.'
+        'RCC roads use reinforced concrete to provide strong, durable surfaces with high load capacity and low maintenance.'
     },
     {
-      icon: Handshake,
-      title: 'Trust & Transparency',
+      icon: ScanLine,
+      title: 'Laser Finishing',
       description:
-        'We value clear communication, responsible decisions and professional relationships throughout every project.'
+        'Laser finishing provides precise, smooth and high-quality surface treatment for durability, accuracy and appearance.'
+    },
+    {
+      icon: Grid3X3,
+      title: 'Groove Cutting',
+      description:
+        'Groove cutting creates controlled joints to help prevent cracks, accommodate movement and improve surface durability.'
+    },
+    {
+      icon: PaintBucket,
+      title: 'Floor Epoxy',
+      description:
+        'Floor epoxy coating provides a seamless, glossy finish and protects surfaces from stains, chemicals and everyday wear.'
+    },
+    {
+      icon: HardHat,
+      title: 'VDF Finishing',
+      description:
+        'VDF finishing enhances concrete floor strength, durability and smoothness while reducing water permeability.'
     }
   ];
 
   const commitments = [
-    'Understanding your project requirements',
-    'Planning with care and attention to detail',
-    'Maintaining a focus on quality workmanship',
-    'Communicating clearly throughout the process'
-  ];
-
-  const metrics = [
     {
-      icon: House,
-      number: 1500,
-      label: 'TOTAL PROJECTS'
+      icon: Handshake,
+      title: 'Customer Service',
+      description:
+        'Your satisfaction is our priority. From project consultation to final execution, we value clear communication and a smooth project experience.'
     },
     {
-      icon: HardHat,
-      number: 70,
-      label: 'STAFF MEMBERS'
-    },
-    {
-      icon: Clock,
-      number: 1450,
-      label: 'ON TIME PROJECTS'
-    },
-    {
-      icon: Globe,
-      number: 25,
-      label: 'CITY EXPERIENCE'
+      icon: ShieldCheck,
+      title: 'Integrity & Transparency',
+      description:
+        'We believe in honest business practices, fair pricing and delivering what we promise, with transparency throughout the project.'
     }
   ];
 
@@ -159,58 +105,59 @@ function About() {
     <section className="about-section section-padding" id="about">
       <div className="container">
 
-        {/* About Introduction */}
+        {/* About Us */}
 
         <div className="about-wrapper">
-
           <div className="about-image-area">
             <div className="about-main-image"></div>
 
             <div className="about-image-label">
-              <span>INFRAVIO</span>
-              <p>BUILDING WITH PURPOSE</p>
+              <span>VSK CONSTRUCTIONS</span>
+              <p>INDUSTRIAL FLOORING & CONCRETE SOLUTIONS</p>
             </div>
 
             <div className="about-experience">
-              <strong>01</strong>
-              <span>OUR COMMITMENT</span>
+              <strong>VSK</strong>
+              <span>QUALITY & EXCELLENCE</span>
             </div>
           </div>
 
           <div className="about-content">
-
-            <span className="section-tag">
-              ABOUT OUR COMPANY
-            </span>
+            <span className="section-tag">ABOUT US</span>
 
             <h2>
-              Building Trust Through
-              <span> Quality & Excellence</span>
+              Innovating Construction,
+              <span> Delivering Excellence</span>
             </h2>
 
             <p className="about-intro">
-              Welcome to Infravio Constructions, where thoughtful
-              planning, quality workmanship and innovative
-              construction solutions come together.
+              We don't just build structures — we create lasting
+              foundations.
             </p>
 
             <p className="about-description">
-              We believe every successful project begins with a
-              clear vision and a strong foundation. Our focus is
-              on creating functional, durable and inspiring spaces
-              through professional project planning, responsible
-              execution and attention to every detail.
+              With expertise in high-performance flooring, roads
+              and surface finishing, VSK Constructions specialises
+              in Trimix Flooring, RCC Roads, Laser Finishing,
+              Epoxy Coatings, Groove Cutting and VDF Finishing.
             </p>
 
             <p className="about-description">
-              From understanding your requirements to planning
-              and execution, we aim to make the construction
-              journey organized, transparent and focused on
-              delivering meaningful results.
+              We take pride in our commitment to quality,
+              innovation and precision, ensuring that our work
+              focuses on durability and reliable performance.
+              Whether it is a heavy-duty industrial floor,
+              a high-traffic RCC road or an epoxy finish,
+              we aim to deliver solutions built to last.
             </p>
 
             <div className="about-highlights">
-              {highlights.map((item, index) => (
+              {[
+                'High-performance industrial flooring',
+                'RCC road construction',
+                'Advanced surface finishing',
+                'Specialised concrete solutions'
+              ].map((item, index) => (
                 <div className="about-highlight" key={index}>
                   <CheckCircle size={19} />
                   <span>{item}</span>
@@ -218,76 +165,32 @@ function About() {
               ))}
             </div>
 
-            <a href="#services" className="about-button">
+            <Link to="/services" className="about-button">
               Explore Our Services
               <ArrowRight size={18} />
-            </a>
-
+            </Link>
           </div>
         </div>
 
-        {/* Who We Are */}
-
-        <div className="about-who-we-are">
-          <div className="about-who-heading">
-            <span className="section-tag">WHO WE ARE</span>
-            <h2>
-              Creating Spaces With
-              <span> Purpose & Passion</span>
-            </h2>
-          </div>
-
-          <div className="about-who-content">
-            <p>
-              Infravio Constructions is a construction-focused
-              brand built around the belief that great spaces
-              begin with great planning. We bring together
-              creativity, technical thinking and a practical
-              approach to construction.
-            </p>
-
-            <p>
-              Whether it is a residential space, a commercial
-              development or a renovation project, our goal is
-              to understand the purpose behind every project
-              and work towards a solution that balances
-              functionality, durability and design.
-            </p>
-          </div>
-        </div>
-
-        {/* Mission, Vision and Approach */}
-
-        <div className="about-details">
-          {companyDetails.map((item, index) => (
-            <div className="about-detail-card" key={index}>
-              <span className="about-detail-number">
-                0{index + 1}
-              </span>
-
-              <h3>{item.title}</h3>
-
-              <p>{item.description}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Why Choose Infravio */}
+        {/* Why Choose Us */}
 
         <div className="about-strengths">
           <div className="about-strengths-heading">
-            <span className="section-tag">WHY INFRAVIO</span>
+            <span className="section-tag">WHY CHOOSE US?</span>
+
             <h2>
-              What Makes Us <span>Different</span>
+              Why Choose
+              <span> VSK Constructions?</span>
             </h2>
+
             <p>
-              Our working principles are built around quality,
-              planning, communication and long-term value.
+              We focus on expertise, quality, timely execution
+              and customer satisfaction in every project.
             </p>
           </div>
 
           <div className="about-strengths-grid">
-            {strengths.map((item, index) => {
+            {reasons.map((item, index) => {
               const Icon = item.icon;
 
               return (
@@ -304,72 +207,92 @@ function About() {
           </div>
         </div>
 
-        {/* Our Commitment */}
+        {/* Customer Service and Integrity */}
 
-        <div className="about-commitment">
-          <div className="about-commitment-content">
-            <span className="section-tag">OUR COMMITMENT</span>
+        <div className="about-details">
+          {commitments.map((item, index) => {
+            const Icon = item.icon;
+
+            return (
+              <div className="about-detail-card" key={index}>
+                <div className="about-detail-number">
+                  <Icon size={30} />
+                </div>
+
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Our Specialties */}
+
+        <div className="about-who-we-are">
+          <div className="about-who-heading">
+            <span className="section-tag">OUR SPECIALTIES</span>
 
             <h2>
-              Your Vision. Our
-              <span> Commitment.</span>
+              We Are Specialists
+              <span> In Flooring & Concrete Work</span>
             </h2>
-
-            <p>
-              We understand that every construction project
-              represents an important investment. That is why
-              we emphasize careful planning, responsible
-              execution and a professional approach from
-              beginning to end.
-            </p>
-
-            <div className="about-commitment-list">
-              {commitments.map((item, index) => (
-                <div className="about-highlight" key={index}>
-                  <CheckCircle size={19} />
-                  <span>{item}</span>
-                </div>
-              ))}
-            </div>
           </div>
 
-          <div className="about-commitment-visual">
-            <div className="about-commitment-icon">
-              <Target size={58} strokeWidth={1.5} />
-            </div>
-            <h3>Built Around Your Vision</h3>
+          <div className="about-who-content">
             <p>
-              Thoughtful solutions. Meaningful spaces.
-              A commitment to quality.
+              VSK Constructions provides specialised flooring,
+              RCC road and concrete surface-finishing solutions
+              for different project requirements.
+            </p>
+
+            <p>
+              Explore our core services and discover the
+              construction solutions we offer.
             </p>
           </div>
         </div>
 
       </div>
 
-      {/* Animated Company Statistics */}
+      {/* Specialised Services Grid */}
 
       <div className="about-metrics">
-        <div className="container about-metrics-grid">
+        <div className="container">
+          <div className="about-strengths-heading">
+            <span className="section-tag">WHAT WE DO</span>
 
-          {metrics.map((item, index) => {
-            const Icon = item.icon;
+            <h2>
+              Our Specialised
+              <span> Services</span>
+            </h2>
+          </div>
 
-            return (
-              <div className="about-metric-card" key={index}>
-                <div className="about-metric-icon">
-                  <Icon size={65} strokeWidth={1.4} />
+          <div className="about-metrics-grid">
+            {specialties.map((item, index) => {
+              const Icon = item.icon;
+
+              return (
+                <div className="about-metric-card" key={index}>
+                  <div className="about-metric-icon">
+                    <Icon size={42} strokeWidth={1.7} />
+                  </div>
+
+                  <h3 className="about-metric-number">
+                    {item.title}
+                  </h3>
+
+                  <p>{item.description}</p>
                 </div>
+              );
+            })}
+          </div>
 
-                <div className="about-metric-number">
-                  <AnimatedNumber target={item.number} />
-                </div>
-
-                <p>{item.label}</p>
-              </div>
-            );
-          })}
-
+          <div className="about-services-cta">
+            <Link to="/services" className="about-button">
+              View All Services
+              <ArrowRight size={18} />
+            </Link>
+          </div>
         </div>
       </div>
 
