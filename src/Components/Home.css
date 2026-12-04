@@ -1,9 +1,9 @@
-
 /* =========================================
    HOME HERO SECTION
 ========================================= */
 
 .home {
+  isolation: isolate;
   min-height: 680px;
   position: relative;
   display: flex;
@@ -16,9 +16,24 @@
   color: var(--white);
 }
 
+/* Background video */
+.home-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
 .home-overlay {
   position: absolute;
   inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background: linear-gradient(
     90deg,
     rgba(23, 43, 66, 0.97) 0%,
@@ -300,7 +315,6 @@
 
 /* =========================================
    COMPANY STATISTICS SECTION
-   VSK NAVY BLUE & ORANGE THEME
 ========================================= */
 
 .home-statistics {
@@ -669,6 +683,10 @@
 ========================================= */
 
 @media (max-width: 600px) {
+  .home-video {
+    object-position: center;
+  }
+
   .home {
     min-height: 620px;
     background-position: center;
@@ -926,4 +944,14 @@
   .home *::after {
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Visible keyboard focus */
+.btn-primary:focus-visible,
+.btn-outline:focus-visible,
+.home-section-button:focus-visible,
+.home-card-link:focus-visible,
+.home-cta-button:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 4px;
 }

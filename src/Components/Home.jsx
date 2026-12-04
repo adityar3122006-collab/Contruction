@@ -127,7 +127,7 @@ function Home() {
   ];
 
   // Client logos
-  // Save these images inside public/clients/
+  // Save these images inside public/
   const clients = [
     {
       name: 'Vikram Builders',
@@ -159,12 +159,29 @@ function Home() {
     <>
 
       {/* =================================
-          HERO SECTION
+          HERO SECTION WITH BACKGROUND VIDEO
       ================================= */}
 
       <section className="home" id="home">
+
+        {/* Background Video */}
+        <video
+          className="home-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        >
+          <source src="/VSK Construction Promo.mp4" type="video/mp4" />
+          Your browser does not support the video tag.
+        </video>
+
+        {/* Dark Overlay */}
         <div className="home-overlay"></div>
 
+        {/* Hero Content */}
         <div className="container home-content">
 
           <p className="home-subtitle">
