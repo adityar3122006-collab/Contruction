@@ -2,6 +2,8 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
+import ScrollToTop from './components/ScrollToTop';
+
 import Header from './Components/Header';
 import Footer from './Components/Footer';
 
@@ -15,6 +17,10 @@ function App() {
   return (
     <BrowserRouter>
 
+
+
+      <ScrollToTop />
+ 
       <Header />
 
       <Routes>
