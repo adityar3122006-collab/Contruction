@@ -27,7 +27,6 @@ function Contact() {
 
   const [showPopup, setShowPopup] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
-
   const contactInfo = [
     {
       icon: Phone,
