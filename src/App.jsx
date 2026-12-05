@@ -16,7 +16,6 @@ import Contact from './Components/Contact';
 function App() {
   return (
     <BrowserRouter>
-
       <ScrollToTop />
  
       <Header />
