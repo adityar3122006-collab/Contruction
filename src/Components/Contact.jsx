@@ -1,3 +1,4 @@
+
 import React, { useState } from 'react';
 import {
   Phone,
@@ -27,6 +28,9 @@ function Contact() {
 
   const [showPopup, setShowPopup] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+
   const contactInfo = [
     {
       icon: Phone,
@@ -96,6 +100,7 @@ function Contact() {
     }
   ];
 
+  // Handle form input changes
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -105,18 +110,63 @@ function Contact() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  // Submit contact form to PHP backend
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setShowPopup(true);
 
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      service: '',
-      subject: '',
-      message: ''
-    });
+    setIsSubmitting(true);
+    setSubmitError('');
+
+    try {
+      const response = await fetch(
+        'http://localhost/vsk-backend/contact.php',
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            full_name: formData.name,
+            email: formData.email,
+            phone: formData.phone,
+            service: formData.service,
+            subject: formData.subject,
+            message: formData.message
+          })
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || 'Unable to submit your enquiry.'
+        );
+      }
+
+      // Clear form after successful database insertion
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        service: '',
+        subject: '',
+        message: ''
+      });
+
+      // Show success popup
+      setShowPopup(true);
+
+    } catch (error) {
+      console.error('Contact form error:', error);
+
+      setSubmitError(
+        error.message || 'Something went wrong. Please try again.'
+      );
+
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -126,7 +176,9 @@ function Contact() {
 
       <div className="contact-hero">
         <div className="container contact-hero-content">
-          <span className="section-tag">CONTACT VSK CONSTRUCTION</span>
+          <span className="section-tag">
+            CONTACT VSK CONSTRUCTION
+          </span>
 
           <h1>
             Let's Build Something
@@ -153,9 +205,11 @@ function Contact() {
 
           <div className="contact-section-heading">
             <span className="section-tag">REACH OUT TO US</span>
+
             <h2>
               Let's Start a <span>Conversation</span>
             </h2>
+
             <p>
               Have a project in mind? Connect with our team through
               your preferred contact method.
@@ -222,9 +276,12 @@ function Contact() {
 
             <div className="contact-side-note">
               <MessageCircle size={25} />
+
               <div>
                 <strong>Need assistance?</strong>
-                <p>Contact our team to discuss your requirements.</p>
+                <p>
+                  Contact our team to discuss your requirements.
+                </p>
               </div>
             </div>
           </div>
@@ -237,7 +294,10 @@ function Contact() {
 
               <div className="contact-input-row">
                 <div className="contact-input-group">
-                  <label htmlFor="contact-name">Full Name *</label>
+                  <label htmlFor="contact-name">
+                    Full Name *
+                  </label>
+
                   <input
                     type="text"
                     id="contact-name"
@@ -250,7 +310,10 @@ function Contact() {
                 </div>
 
                 <div className="contact-input-group">
-                  <label htmlFor="contact-email">Email Address *</label>
+                  <label htmlFor="contact-email">
+                    Email Address *
+                  </label>
+
                   <input
                     type="email"
                     id="contact-email"
@@ -265,7 +328,10 @@ function Contact() {
 
               <div className="contact-input-row">
                 <div className="contact-input-group">
-                  <label htmlFor="contact-phone">Phone Number *</label>
+                  <label htmlFor="contact-phone">
+                    Phone Number *
+                  </label>
+
                   <input
                     type="tel"
                     id="contact-phone"
@@ -278,7 +344,10 @@ function Contact() {
                 </div>
 
                 <div className="contact-input-group">
-                  <label htmlFor="contact-service">Service Required *</label>
+                  <label htmlFor="contact-service">
+                    Service Required *
+                  </label>
+
                   <select
                     id="contact-service"
                     name="service"
@@ -287,6 +356,7 @@ function Contact() {
                     required
                   >
                     <option value="">Select a service</option>
+
                     {services.map((service) => (
                       <option value={service} key={service}>
                         {service}
@@ -297,7 +367,10 @@ function Contact() {
               </div>
 
               <div className="contact-input-group">
-                <label htmlFor="contact-subject">Subject *</label>
+                <label htmlFor="contact-subject">
+                  Subject *
+                </label>
+
                 <input
                   type="text"
                   id="contact-subject"
@@ -310,7 +383,10 @@ function Contact() {
               </div>
 
               <div className="contact-input-group">
-                <label htmlFor="contact-message">Your Message *</label>
+                <label htmlFor="contact-message">
+                  Your Message *
+                </label>
+
                 <textarea
                   id="contact-message"
                   name="message"
@@ -322,15 +398,27 @@ function Contact() {
                 ></textarea>
               </div>
 
-              <button type="submit" className="contact-submit-button">
-                Submit Enquiry
-                <Send size={17} />
+              <button
+                type="submit"
+                className="contact-submit-button"
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? 'Submitting...' : 'Submit Enquiry'}
+
+                {!isSubmitting && <Send size={17} />}
               </button>
 
-              <small className="contact-demo-note">
-                This demonstration form does not send enquiries
-                to an email inbox yet.
-              </small>
+              {submitError && (
+                <p
+                  role="alert"
+                  style={{
+                    color: 'red',
+                    marginTop: '12px'
+                  }}
+                >
+                  {submitError}
+                </p>
+              )}
 
             </form>
           </div>
@@ -348,17 +436,22 @@ function Contact() {
 
           <div className="contact-project-content">
             <span>HAVE A PROJECT IN MIND?</span>
+
             <h2>
               Let's Build It
               Together.
             </h2>
+
             <p>
               From industrial flooring to RCC road construction,
               connect with VSK Construction for your next project.
             </p>
           </div>
 
-          <a href="#contact-form" className="contact-project-button">
+          <a
+            href="#contact-form"
+            className="contact-project-button"
+          >
             Discuss Your Project
             <ArrowRight size={18} />
           </a>
@@ -372,9 +465,11 @@ function Contact() {
 
         <div className="contact-section-heading">
           <span className="section-tag">GOT QUESTIONS?</span>
+
           <h2>
             Frequently Asked <span>Questions</span>
           </h2>
+
           <p>
             Learn more about our construction and flooring services.
           </p>
@@ -429,14 +524,18 @@ function Contact() {
 
             <div className="contact-location-detail">
               <MapPin size={24} />
+
               <div>
                 <strong>VSK Construction</strong>
-                <p>Vitthalnagar - Ranoli, Vadodara, Gujarat, India</p>
+                <p>
+                  Vitthalnagar - Ranoli, Vadodara, Gujarat, India
+                </p>
               </div>
             </div>
 
             <div className="contact-location-detail">
               <Phone size={24} />
+
               <div>
                 <strong>Contact Numbers</strong>
                 <p>+91 7874152686</p>
@@ -446,6 +545,7 @@ function Contact() {
 
             <div className="contact-location-detail">
               <Mail size={24} />
+
               <div>
                 <strong>Email Address</strong>
                 <p>vskconstruction32@gmail.com</p>
@@ -455,8 +555,10 @@ function Contact() {
 
           <div className="contact-map-placeholder">
             <MapPin size={55} />
+
             <h3>Vitthalnagar - Ranoli</h3>
             <p>Vadodara, Gujarat, India</p>
+
             <a
               href="https://www.google.com/maps/search/?api=1&query=Vitthalnagar+Ranoli+Vadodara+Gujarat"
               target="_blank"
@@ -470,7 +572,7 @@ function Contact() {
         </div>
       </div>
 
-      {/* Enquiry Popup */}
+      {/* Enquiry Success Popup */}
 
       {showPopup && (
         <div
@@ -498,13 +600,13 @@ function Contact() {
             </div>
 
             <h2 id="contact-success-title">
-              Enquiry Prepared Successfully!
+              Enquiry Submitted Successfully!
             </h2>
 
             <p>
-              Thank you for your interest in VSK Construction.
-              This is a demonstration form, so your enquiry
-              has not been sent to our team.
+              Thank you for contacting VSK Construction.
+              Your enquiry has been successfully saved.
+              Our team will get in touch with you soon.
             </p>
 
             <button
