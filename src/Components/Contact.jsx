@@ -110,12 +110,16 @@ function Contact() {
     }));
   };
 
-  // Submit contact form to PHP backend and save in MySQL
+  // Save enquiry in database and then open WhatsApp
   const handleSubmit = async (e) => {
     e.preventDefault();
 
     setIsSubmitting(true);
     setSubmitError('');
+
+    // Open a blank tab immediately so the browser does not
+    // block WhatsApp after the asynchronous database request.
+    const whatsappWindow = window.open('about:blank', '_blank');
 
     try {
       const response = await fetch(
@@ -144,6 +148,35 @@ function Contact() {
         );
       }
 
+      // Prepare WhatsApp message after successful database saving
+      const whatsappNumber = '919016114570';
+
+      const whatsappMessage = `
+New Enquiry - VSK Construction
+
+Name: ${formData.name}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Service: ${formData.service}
+Subject: ${formData.subject}
+
+Message:
+${formData.message}
+      `;
+
+      const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
+        whatsappMessage
+      )}`;
+
+      // Redirect the already-opened tab to WhatsApp
+      if (whatsappWindow) {
+        whatsappWindow.location.href = whatsappURL;
+      } else {
+        setSubmitError(
+          'Your enquiry was saved successfully, but your browser blocked the WhatsApp window. Please allow pop-ups and contact us on WhatsApp.'
+        );
+      }
+
       // Clear form after successful database insertion
       setFormData({
         name: '',
@@ -160,6 +193,11 @@ function Contact() {
     } catch (error) {
       console.error('Contact form error:', error);
 
+      // Close the blank tab if database submission fails
+      if (whatsappWindow) {
+        whatsappWindow.close();
+      }
+
       setSubmitError(
         error.message || 'Something went wrong. Please try again.'
       );
@@ -167,52 +205,6 @@ function Contact() {
     } finally {
       setIsSubmitting(false);
     }
-  };
-
-  // Open WhatsApp with enquiry details
-  const handleWhatsApp = () => {
-    // Check that all form fields are filled
-    const requiredFields = [
-      formData.name,
-      formData.email,
-      formData.phone,
-      formData.service,
-      formData.subject,
-      formData.message
-    ];
-
-    if (requiredFields.some((field) => !field.trim())) {
-      alert('Please fill in all contact form fields before sending your WhatsApp enquiry.');
-      return;
-    }
-
-    // VSK Construction WhatsApp number
-    const whatsappNumber = '919016114570';
-
-    // Prepare WhatsApp message
-    const whatsappMessage = `
-Hello VSK Construction,
-
-I would like to make an enquiry.
-
-Name: ${formData.name}
-Email: ${formData.email}
-Phone: ${formData.phone}
-Service Required: ${formData.service}
-Subject: ${formData.subject}
-
-Message:
-${formData.message}
-
-Thank you.
-    `;
-
-    // Encode message for WhatsApp URL
-    const whatsappURL =
-      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-
-    // Open WhatsApp in a new tab
-    window.open(whatsappURL, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -444,27 +436,18 @@ Thank you.
                 ></textarea>
               </div>
 
-              {/* Existing PHP Submit Button */}
+              {/* Single Enquiry Button */}
 
               <button
                 type="submit"
                 className="contact-submit-button"
                 disabled={isSubmitting}
               >
-                {isSubmitting ? 'Submitting...' : 'Submit Enquiry'}
+                {isSubmitting
+                  ? 'Submitting...'
+                  : 'Submit Enquiry & Continue to WhatsApp'}
 
                 {!isSubmitting && <Send size={17} />}
-              </button>
-
-              {/* New WhatsApp Button */}
-
-              <button
-                type="button"
-                className="whatsapp-button"
-                onClick={handleWhatsApp}
-              >
-                <MessageCircle size={18} />
-                Send Enquiry on WhatsApp
               </button>
 
               {submitError && (
@@ -665,7 +648,8 @@ Thank you.
             <p>
               Thank you for contacting VSK Construction.
               Your enquiry has been successfully saved.
-              Our team will get in touch with you soon.
+              WhatsApp has been opened with your enquiry details.
+              Please press Send in WhatsApp to send your message.
             </p>
 
             <button
