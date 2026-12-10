@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUpRight, CheckCircle } from 'lucide-react';
 import './Services.css';
 
@@ -190,10 +191,10 @@ function Services() {
                     ))}
                   </ul>
 
-                  <a href="/contact" className="service-link">
+                  <Link to="/contact" className="service-link">
                     Enquire Now
                     <ArrowUpRight size={17} />
-                  </a>
+                  </Link>
 
                 </div>
               </div>
@@ -209,10 +210,10 @@ function Services() {
               </p>
             </div>
 
-            <a href="/contact">
+            <Link to="/contact">
               Discuss Your Project
               <ArrowUpRight size={18} />
-            </a>
+            </Link>
           </div>
 
         </div>

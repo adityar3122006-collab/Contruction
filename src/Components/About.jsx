@@ -13,8 +13,7 @@ import {
   ScanLine,
   Grid3X3,
   PaintBucket,
-  HardHat,
-  Target
+  HardHat
 } from 'lucide-react';
 
 import './About.css';
@@ -104,6 +103,7 @@ function About() {
   return (
     <section className="about-section section-padding" id="about">
       <div className="container">
+        <h1 className="sr-only">About VSK Construction</h1>
 
         {/* About Us */}
 

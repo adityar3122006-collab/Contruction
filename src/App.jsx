@@ -2,21 +2,20 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
-import ScrollToTop from './components/ScrollToTop';
+import ScrollToTop from './Components/ScrollToTop';
 
 import Header from './Components/Header';
 import Footer from './Components/Footer';
 
 import HomePage from './Pages/HomePage';
-import AboutPage from './pages/AboutPage';
-import ServicesPage from './pages/ServicesPage';
+import AboutPage from './Pages/AboutPage';
+import ServicesPage from './Pages/ServicesPage';
 import BlogsPage from './Pages/BlogsPage';
-import ContactPage from './pages/ContactPage';
+import ContactPage from './Pages/ContactPage';
 
 function App() {
   return (
     <BrowserRouter>
-
 
 
       <ScrollToTop />

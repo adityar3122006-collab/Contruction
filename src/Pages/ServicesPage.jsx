@@ -1,5 +1,5 @@
 import React from 'react';
-import Services from '../components/Services';
+import Services from '../Components/Services';
 
 function ServicesPage() {
   return (

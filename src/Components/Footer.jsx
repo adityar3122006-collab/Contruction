@@ -11,6 +11,8 @@ import {
 
 import './Footer.css';
 
+const CURRENT_YEAR = new Date().getFullYear();
+
 function Footer() {
   return (
     <footer className="footer">
@@ -166,7 +168,7 @@ function Footer() {
         <div className="container footer-bottom-content">
 
           <p>
-            © {new Date().getFullYear()} VSK Construction.
+            © {CURRENT_YEAR} VSK Construction.
             All Rights Reserved.
           </p>
 

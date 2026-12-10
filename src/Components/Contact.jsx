@@ -3,7 +3,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  Clock,
   ArrowRight,
   CheckCircle,
   Send,
