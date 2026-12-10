@@ -923,3 +923,70 @@
     transition: none;
   }
 }
+
+
+/* =================================
+   WHATSAPP ENQUIRY BUTTON
+================================= */
+
+.whatsapp-button {
+  width: 100%;
+  min-height: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 13px;
+  padding: 15px 20px;
+
+  background: #25D366;
+  color: #FFFFFF;
+
+  border: none;
+  border-radius: 4px;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.whatsapp-button:hover {
+  background: #1DA851;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(37, 211, 102, 0.2);
+}
+
+.whatsapp-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.whatsapp-button:focus-visible {
+  outline: 2px solid #128C7E;
+  outline-offset: 3px;
+}
+
+/* Mobile WhatsApp Button */
+
+@media (max-width: 650px) {
+  .whatsapp-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 14px 12px;
+    font-size: 12px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .whatsapp-button {
+    transition: none;
+  }
+}

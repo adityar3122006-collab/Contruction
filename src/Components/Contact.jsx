@@ -110,7 +110,7 @@ function Contact() {
     }));
   };
 
-  // Submit contact form to PHP backend
+  // Submit contact form to PHP backend and save in MySQL
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -167,6 +167,52 @@ function Contact() {
     } finally {
       setIsSubmitting(false);
     }
+  };
+
+  // Open WhatsApp with enquiry details
+  const handleWhatsApp = () => {
+    // Check that all form fields are filled
+    const requiredFields = [
+      formData.name,
+      formData.email,
+      formData.phone,
+      formData.service,
+      formData.subject,
+      formData.message
+    ];
+
+    if (requiredFields.some((field) => !field.trim())) {
+      alert('Please fill in all contact form fields before sending your WhatsApp enquiry.');
+      return;
+    }
+
+    // VSK Construction WhatsApp number
+    const whatsappNumber = '919016114570';
+
+    // Prepare WhatsApp message
+    const whatsappMessage = `
+Hello VSK Construction,
+
+I would like to make an enquiry.
+
+Name: ${formData.name}
+Email: ${formData.email}
+Phone: ${formData.phone}
+Service Required: ${formData.service}
+Subject: ${formData.subject}
+
+Message:
+${formData.message}
+
+Thank you.
+    `;
+
+    // Encode message for WhatsApp URL
+    const whatsappURL =
+      `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+
+    // Open WhatsApp in a new tab
+    window.open(whatsappURL, '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -398,6 +444,8 @@ function Contact() {
                 ></textarea>
               </div>
 
+              {/* Existing PHP Submit Button */}
+
               <button
                 type="submit"
                 className="contact-submit-button"
@@ -406,6 +454,17 @@ function Contact() {
                 {isSubmitting ? 'Submitting...' : 'Submit Enquiry'}
 
                 {!isSubmitting && <Send size={17} />}
+              </button>
+
+              {/* New WhatsApp Button */}
+
+              <button
+                type="button"
+                className="whatsapp-button"
+                onClick={handleWhatsApp}
+              >
+                <MessageCircle size={18} />
+                Send Enquiry on WhatsApp
               </button>
 
               {submitError && (
