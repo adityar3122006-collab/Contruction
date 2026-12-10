@@ -7,13 +7,6 @@ import ScrollToTop from './Components/ScrollToTop';
 import Header from './Components/Header';
 import Footer from './Components/Footer';
 
-
-import HomePage from './Pages/HomePage';
-import AboutPage from './Pages/AboutPage';
-import ServicesPage from './Pages/ServicesPage';
-import BlogsPage from './Pages/BlogsPage';
-import ContactPage from './Pages/ContactPage';
-
 import Home from './Components/Home';
 import About from './Components/About';
 import Services from './Components/Services';
