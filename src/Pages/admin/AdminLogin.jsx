@@ -12,29 +12,50 @@ function AdminLogin() {
   const [error, setError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
 
-    if (!email.trim() || !password.trim()) {
+    if (!email.trim() || !password) {
       setError("Please enter your email and password.");
       return;
     }
 
     setIsLoading(true);
 
-    // Temporary frontend login for testing.
-    // We will replace this with PHP + MySQL authentication.
-    if (
-      email === "admin@vskconstruction.com" &&
-      password === "admin123"
-    ) {
-      navigate("/admin/dashboard");
-    } else {
-      setError("Invalid email or password. Please try again.");
-    }
+    try {
+      const response = await fetch(
+        "http://localhost/vsk-backend/admin_login.php",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          credentials: "include",
+          body: JSON.stringify({
+            email: email.trim(),
+            password: password,
+          }),
+        }
+      );
 
-    setIsLoading(false);
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Invalid email or password.");
+      }
+
+      navigate("/admin/dashboard");
+
+    } catch (err) {
+      setError(
+        err.message === "Failed to fetch"
+          ? "Unable to connect to the server. Please check XAMPP and try again."
+          : err.message || "Something went wrong. Please try again."
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (

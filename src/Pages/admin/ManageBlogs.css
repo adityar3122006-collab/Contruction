@@ -1,0 +1,258 @@
+
+.manage-blogs-page {
+  min-height: 100vh;
+  padding: 35px;
+  background: #f4f6f9;
+  font-family: Arial, sans-serif;
+}
+
+.manage-blogs-header,
+.blogs-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.manage-blogs-header {
+  margin-bottom: 35px;
+}
+
+.manage-blogs-header h1 {
+  margin: 0 0 8px;
+  color: #14243a;
+  font-size: 28px;
+}
+
+.manage-blogs-header p,
+.blogs-toolbar p {
+  margin: 0;
+  color: #777;
+}
+
+.back-dashboard-btn,
+.add-blog-btn,
+.save-blog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #f58220;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.back-dashboard-btn:hover,
+.add-blog-btn:hover,
+.save-blog-btn:hover {
+  background: #dc6d12;
+}
+
+.blogs-toolbar {
+  margin-bottom: 20px;
+}
+
+.blogs-toolbar h2 {
+  margin: 0 0 7px;
+  color: #14243a;
+  font-size: 21px;
+}
+
+.blogs-list-card,
+.blog-form-card {
+  padding: 25px;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 3px 15px rgba(0, 0, 0, 0.05);
+}
+
+.blog-form-card {
+  margin-bottom: 25px;
+}
+
+.blog-form-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.blog-form-heading h2 {
+  margin: 0;
+  color: #14243a;
+}
+
+.close-blog-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+}
+
+.blog-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.blog-form-card label {
+  margin-top: 10px;
+  color: #26364b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.blog-form-card input,
+.blog-form-card textarea,
+.blog-form-card select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dce1e8;
+  border-radius: 6px;
+  outline: none;
+  color: #333;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+.blog-form-card input:focus,
+.blog-form-card textarea:focus,
+.blog-form-card select:focus {
+  border-color: #f58220;
+}
+
+.blog-form-card textarea {
+  resize: vertical;
+}
+
+.blog-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.cancel-blog-btn {
+  padding: 12px 20px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  background: white;
+  color: #555;
+  cursor: pointer;
+}
+
+.blog-form-actions button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.blog-message {
+  margin-bottom: 20px;
+  padding: 13px 16px;
+  border-radius: 6px;
+  background: #fff2e6;
+  color: #a94f0b;
+  font-size: 14px;
+}
+
+.blogs-empty {
+  padding: 45px 15px;
+  text-align: center;
+  color: #777;
+}
+
+.blogs-empty svg {
+  color: #f58220;
+}
+
+.blogs-empty h3 {
+  margin: 12px 0 8px;
+  color: #14243a;
+}
+
+.blogs-error {
+  color: #d93025;
+}
+
+.blogs-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.blogs-table {
+  width: 100%;
+  min-width: 700px;
+  border-collapse: collapse;
+}
+
+.blogs-table th,
+.blogs-table td {
+  padding: 15px;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.blogs-table th {
+  background: #14243a;
+  color: white;
+}
+
+.blogs-table td {
+  color: #444;
+}
+
+.blogs-table tbody tr:hover {
+  background: #f8f9fb;
+}
+
+.blog-status {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.blog-status.published {
+  background: #e3f6eb;
+  color: #16834a;
+}
+
+.blog-status.draft {
+  background: #fff1df;
+  color: #bd7218;
+}
+
+@media (max-width: 768px) {
+  .manage-blogs-page {
+    padding: 20px 12px;
+  }
+
+  .manage-blogs-header,
+  .blogs-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .manage-blogs-header h1 {
+    font-size: 24px;
+  }
+
+  .blogs-list-card,
+  .blog-form-card {
+    padding: 16px;
+  }
+
+  .blog-form-actions {
+    flex-wrap: wrap;
+  }
+}

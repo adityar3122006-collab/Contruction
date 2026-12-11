@@ -15,6 +15,27 @@ import Contact from './Components/Contact';
 
 import AdminLogin from './Pages/admin/AdminLogin';
 import AdminDashboard from './Pages/admin/AdminDashboard';
+import ContactEnquiries from './Pages/admin/ContactEnquiries';
+import AdminProtectedRoute from './Pages/admin/AdminProtectedRoute';
+import ManageBlogs from './Pages/admin/ManageBlogs';
+
+function WebsiteLayout() {
+  return (
+    <>
+      <Header />
+
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/services" element={<Services />} />
+        <Route path="/blogs" element={<Blogs />} />
+        <Route path="/contact" element={<Contact />} />
+      </Routes>
+
+      <Footer />
+    </>
+  );
+}
 
 function App() {
   return (
@@ -22,28 +43,31 @@ function App() {
       <ScrollToTop />
 
       <Routes>
-        {/* Admin Login - without website Header and Footer */}
-        <Route path="/admin/login" element={<AdminLogin />} />
-          <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route
+          path="/admin/login"
+          element={<AdminLogin />}
+        />
 
-        {/* Main Website */}
+        <Route element={<AdminProtectedRoute />}>
+          <Route
+            path="/admin/dashboard"
+            element={<AdminDashboard />}
+          />
+
+          <Route
+            path="/admin/enquiries"
+            element={<ContactEnquiries />}
+          />
+        </Route>
+
+        <Route
+            path="/admin/blogs"
+            element={<ManageBlogs />}
+        />
+
         <Route
           path="/*"
-          element={
-            <>
-              <Header />
-
-              <Routes>
-                <Route path="/" element={<Home />} />
-                <Route path="/about" element={<About />} />
-                <Route path="/services" element={<Services />} />
-                <Route path="/blogs" element={<Blogs />} />
-                <Route path="/contact" element={<Contact />} />
-              </Routes>
-
-              <Footer />
-            </>
-          }
+          element={<WebsiteLayout />}
         />
       </Routes>
     </BrowserRouter>
