@@ -1,0 +1,695 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* =================================
+   VSK CONSTRUCTION LOGIN THEME
+================================= */
+
+:root {
+  --navy: #172B42;
+  --navy-light: #243D59;
+  --orange: #F39A35;
+  --white: #FFFFFF;
+
+  --light-bg: #F5F7FA;
+  --text: #263445;
+  --muted: #687789;
+  --border: #E5EAF0;
+
+  --shadow: 0 8px 25px rgba(23, 43, 66, 0.08);
+  --transition: all 0.3s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.vsk-login-wrapper {
+  min-height: 100vh;
+  display: flex;
+  font-family: 'Manrope', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow: hidden;
+}
+
+.vsk-login-wrapper button,
+.vsk-login-wrapper input {
+  font: inherit;
+}
+
+/* =================================
+   LEFT BRANDING PANEL
+================================= */
+
+.vsk-left-panel {
+  width: 55%;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 42px 7%;
+  color: var(--white);
+  background: var(--navy);
+  overflow: hidden;
+}
+
+.vsk-left-bg {
+  position: absolute;
+  inset: 0;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  transform: scale(1.02);
+  animation: backgroundZoom 18s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+.vsk-left-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    120deg,
+    rgba(23, 43, 66, 0.96),
+    rgba(23, 43, 66, 0.78)
+  );
+}
+
+.vsk-left-content {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* =================================
+   BRAND HEADER
+================================= */
+
+.vsk-brand-header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  animation: slideFadeLeft 0.9s ease-out both;
+}
+
+.vsk-brand-logo-wrap {
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  background: var(--white);
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px;
+  overflow: hidden;
+  animation: logoEntrance 0.8s ease-out both;
+}
+
+.vsk-brand-logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.vsk-logo-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.vsk-brand-title {
+  margin: 0 0 6px;
+  color: var(--white);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.vsk-brand-subtitle {
+  margin: 0;
+  color: var(--orange);
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 700;
+}
+
+/* =================================
+   HERO CONTENT
+================================= */
+
+.vsk-hero-copy {
+  max-width: 570px;
+  margin: 55px 0;
+  animation: slideFadeLeft 1s ease-out 0.2s both;
+}
+
+.vsk-eyebrow {
+  display: inline-block;
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 24px;
+}
+
+.vsk-headline {
+  color: var(--white);
+  font-size: clamp(36px, 4.2vw, 62px);
+  line-height: 1.13;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 0 0 24px;
+}
+
+.vsk-headline-accent {
+  display: block;
+  color: var(--orange);
+}
+
+.vsk-description {
+  max-width: 490px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 14px;
+  line-height: 1.9;
+  margin: 0 0 30px;
+}
+
+.vsk-divider {
+  width: 65px;
+  height: 3px;
+  background: var(--orange);
+  margin-bottom: 26px;
+}
+
+/* =================================
+   SERVICE LIST
+================================= */
+
+.vsk-pillars-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.vsk-pillar-item {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 17px 0;
+  color: #E7EDF3;
+  font-size: 14px;
+  font-weight: 500;
+  animation: fadeInUp 0.7s ease-out both;
+}
+
+.vsk-pillar-item:nth-child(1) {
+  animation-delay: 0.4s;
+}
+
+.vsk-pillar-item:nth-child(2) {
+  animation-delay: 0.55s;
+}
+
+.vsk-pillar-item:nth-child(3) {
+  animation-delay: 0.7s;
+}
+
+.vsk-pillar-num {
+  color: var(--orange);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.vsk-left-footer {
+  color: #AEBECB;
+  font-size: 11px;
+  padding-top: 15px;
+  animation: fadeIn 1s ease-out 0.7s both;
+}
+
+/* =================================
+   RIGHT LOGIN PANEL
+================================= */
+
+.vsk-right-panel {
+  width: 45%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  background: var(--light-bg);
+}
+
+.vsk-form-container {
+  width: 100%;
+  max-width: 420px;
+  padding: 38px;
+  background: var(--white);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  animation: loginEntrance 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.vsk-form-eyebrow {
+  display: inline-block;
+  color: var(--orange);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+
+.vsk-form-title {
+  color: var(--navy);
+  font-size: 37px;
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.vsk-form-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0 0 35px;
+}
+
+/* =================================
+   ERROR MESSAGE
+================================= */
+
+.vsk-error-box {
+  background: #FFF1F0;
+  color: #B42318;
+  border: 1px solid #FFD5D2;
+  border-left: 4px solid #DC3545;
+  padding: 13px 15px;
+  border-radius: 7px;
+  font-size: 13px;
+  margin-bottom: 22px;
+  animation: errorEntrance 0.35s ease-out both;
+}
+
+/* =================================
+   INPUT FIELDS
+================================= */
+
+.vsk-form {
+  width: 100%;
+}
+
+.vsk-field-group {
+  margin-bottom: 24px;
+}
+
+.vsk-label {
+  display: block;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.vsk-input-wrap {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #FAFBFC;
+  transition: var(--transition);
+}
+
+.vsk-input-wrap:focus-within {
+  border-color: var(--orange);
+  background: var(--white);
+  box-shadow: 0 5px 18px rgba(243, 154, 53, 0.12);
+  transform: translateY(-2px);
+}
+
+.vsk-input-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.vsk-icon-amber {
+  color: var(--orange);
+}
+
+.vsk-input {
+  width: 100%;
+  min-width: 0;
+  height: 54px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.vsk-input::placeholder {
+  color: #AAB2BD;
+}
+
+.vsk-input-password {
+  padding-right: 0;
+}
+
+.vsk-show-btn {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 8px 0 8px 5px;
+  transition: var(--transition);
+}
+
+.vsk-show-btn:hover {
+  color: var(--navy);
+  transform: scale(1.05);
+}
+
+/* =================================
+   SUBMIT BUTTON
+================================= */
+
+.vsk-submit-btn {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 57px;
+  margin-top: 10px;
+  border: none;
+  border-radius: 9px;
+  background: var(--navy);
+  color: var(--white);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 7px 18px rgba(23, 43, 66, 0.16);
+}
+
+.vsk-submit-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: skewX(-20deg);
+  transition: left 0.7s ease;
+}
+
+.vsk-submit-btn:hover::before {
+  left: 140%;
+}
+
+.vsk-submit-btn:hover:not(:disabled) {
+  background: var(--orange);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(243, 154, 53, 0.25);
+}
+
+.vsk-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* =================================
+   SECURITY NOTICE
+================================= */
+
+.vsk-security-notice {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  margin-top: 28px;
+  padding: 15px;
+  background: var(--light-bg);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.vsk-lock-small {
+  width: 17px;
+  height: 17px;
+  color: var(--orange);
+}
+
+/* =================================
+   FOOTER
+================================= */
+
+.vsk-form-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 35px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.vsk-back-link {
+  color: var(--navy);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+.vsk-back-link:hover {
+  color: var(--orange);
+  transform: translateX(-4px);
+}
+
+.vsk-portal-tag {
+  color: #A0A8B2;
+  font-size: 11px;
+}
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes backgroundZoom {
+  from {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1.10);
+  }
+}
+
+@keyframes slideFadeLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes loginEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes logoEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.8) rotate(-5deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes errorEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =================================
+   TABLET RESPONSIVE
+================================= */
+
+@media (max-width: 1000px) {
+  .vsk-left-panel {
+    width: 50%;
+    padding: 35px 5%;
+  }
+
+  .vsk-right-panel {
+    width: 50%;
+    padding: 30px;
+  }
+
+  .vsk-form-container {
+    padding: 30px;
+  }
+
+  .vsk-headline {
+    font-size: 39px;
+  }
+
+  .vsk-brand-title {
+    font-size: 16px;
+  }
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
+
+@media (max-width: 700px) {
+  .vsk-login-wrapper {
+    flex-direction: column;
+  }
+
+  .vsk-left-panel {
+    width: 100%;
+    min-height: auto;
+    padding: 25px 22px;
+  }
+
+  .vsk-left-content {
+    min-height: 0;
+  }
+
+  .vsk-hero-copy {
+    margin: 35px 0 20px;
+  }
+
+  .vsk-headline {
+    font-size: 34px;
+  }
+
+  .vsk-description {
+    font-size: 13px;
+  }
+
+  .vsk-pillar-item {
+    margin: 12px 0;
+  }
+
+  .vsk-left-footer {
+    margin-top: 20px;
+  }
+
+  .vsk-right-panel {
+    width: 100%;
+    min-height: auto;
+    padding: 40px 22px;
+  }
+
+  .vsk-form-container {
+    max-width: 480px;
+    padding: 30px 24px;
+  }
+
+  .vsk-form-title {
+    font-size: 31px;
+  }
+}
+
+@media (max-width: 400px) {
+  .vsk-brand-title {
+    font-size: 14px;
+  }
+
+  .vsk-brand-subtitle {
+    font-size: 8px;
+  }
+
+  .vsk-headline {
+    font-size: 29px;
+  }
+
+  .vsk-form-container {
+    padding: 25px 18px;
+  }
+
+  .vsk-form-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .vsk-login-wrapper *,
+  .vsk-login-wrapper *::before,
+  .vsk-login-wrapper *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
