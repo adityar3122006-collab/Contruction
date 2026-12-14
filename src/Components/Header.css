@@ -55,6 +55,7 @@
   font-size: 13px;
   font-weight: 700;
   color: var(--navy);
+  text-decoration: none;
   transition: color 0.3s ease;
 }
 
@@ -84,6 +85,15 @@
   transform: scaleX(1);
 }
 
+/* HEADER ACTIONS */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
 /* CONTACT BUTTON */
 
 .header-contact {
@@ -97,6 +107,7 @@
   border-radius: 5px;
   font-size: 13px;
   font-weight: 700;
+  text-decoration: none;
   white-space: nowrap;
   transition: transform 0.3s ease,
     box-shadow 0.3s ease,
@@ -107,6 +118,36 @@
   transform: translateY(-3px);
   box-shadow: 0 7px 18px rgba(243, 154, 53, 0.3);
   background: #DC8120;
+}
+
+/* CUSTOMER PROFILE BUTTON */
+
+.header-user {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--light-bg);
+  color: var(--navy);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.header-user:hover {
+  background: var(--navy);
+  color: var(--white);
+  border-color: var(--navy);
+  transform: translateY(-2px);
+}
+
+.header-user svg {
+  flex-shrink: 0;
 }
 
 /* MOBILE MENU BUTTON */
@@ -131,6 +172,7 @@
 
 .nav a:focus-visible,
 .header-contact:focus-visible,
+.header-user:focus-visible,
 .logo:focus-visible,
 .menu-button:focus-visible {
   outline: 2px solid var(--orange);
@@ -160,6 +202,11 @@
 
   .header-contact {
     padding: 12px 14px;
+    font-size: 12px;
+  }
+
+  .header-user {
+    padding: 9px 11px;
     font-size: 12px;
   }
 }
@@ -203,7 +250,23 @@
     bottom: -4px;
   }
 
+  .header-actions {
+    margin-left: auto;
+    gap: 8px;
+  }
+
   .header-contact {
+    display: none;
+  }
+
+  .header-user {
+    padding: 9px;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+  }
+
+  .header-user span {
     display: none;
   }
 
@@ -266,6 +329,7 @@
   .nav a,
   .nav a::after,
   .header-contact,
+  .header-user,
   .logo-image,
   .menu-button {
     transition: none;

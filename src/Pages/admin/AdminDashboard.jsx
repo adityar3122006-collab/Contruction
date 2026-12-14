@@ -12,33 +12,15 @@ import {
 
 import "./AdminDashboard.css";
 
-// SAMPLE BLOG DATA
-const blogs = [
-  {
-    title: "Modern Flooring Techniques",
-    date: "Apr 25, 2025",
-    image: "/flooring.jpg"
-  },
-  {
-    title: "Importance of Quality Road Construction",
-    date: "Apr 20, 2025",
-    image: "/road.jpg"
-  }
-];
-
+// SPARKLINE
 function Sparkline({ color, points }) {
   return (
-    <svg
-      className="sparkline"
-      viewBox="0 0 280 38"
-      preserveAspectRatio="none"
-    >
+    <svg className="sparkline" viewBox="0 0 280 38" preserveAspectRatio="none">
       <polygon
         points={`0,38 ${points} 280,38`}
         fill={color}
         opacity=".10"
       />
-
       <polyline
         points={points}
         fill="none"
@@ -51,7 +33,14 @@ function Sparkline({ color, points }) {
   );
 }
 
+// STAT CARD
 function StatCard({ icon: Icon, number, label, color, points }) {
+  const iconColor =
+    color === "blue" ? "#1680ee" :
+    color === "orange" ? "#f49a20" :
+    color === "green" ? "#23ad70" :
+    "#9250df";
+
   return (
     <div className="stat-card">
       <div className={`stat-icon ${color}`}>
@@ -63,32 +52,155 @@ function StatCard({ icon: Icon, number, label, color, points }) {
         <p>{label}</p>
       </div>
 
-      <Sparkline
-        color={
-          color === "blue" ? "#1680ee" :
-          color === "orange" ? "#f49a20" :
-          color === "green" ? "#23ad70" :
-          "#9250df"
-        }
-        points={points}
-      />
+      <Sparkline color={iconColor} points={points} />
     </div>
   );
 }
 
-function ActivityChart() {
+// ACTIVITY DATA
+function getActivityData(enquiries, blogs, range) {
+  const now = new Date();
+  const buckets = [];
+
+  if (range === "365") {
+    for (let i = 11; i >= 0; i--) {
+      const date = new Date(
+        now.getFullYear(),
+        now.getMonth() - i,
+        1
+      );
+
+      buckets.push({
+        key: `${date.getFullYear()}-${String(
+          date.getMonth() + 1
+        ).padStart(2, "0")}`,
+        label: date.toLocaleDateString("en-US", {
+          month: "short"
+        }),
+        enquiries: 0,
+        blogs: 0
+      });
+    }
+  } else {
+    const days = Number(range);
+
+    for (let i = days - 1; i >= 0; i--) {
+      const date = new Date(now);
+      date.setDate(now.getDate() - i);
+
+      const key = [
+        date.getFullYear(),
+        String(date.getMonth() + 1).padStart(2, "0"),
+        String(date.getDate()).padStart(2, "0")
+      ].join("-");
+
+      buckets.push({
+        key,
+        label: date.toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric"
+        }),
+        enquiries: 0,
+        blogs: 0
+      });
+    }
+  }
+
+  function getRecordKey(value) {
+    if (!value) return "";
+
+    const date = new Date(
+      String(value).replace(" ", "T")
+    );
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    if (range === "365") {
+      return `${date.getFullYear()}-${String(
+        date.getMonth() + 1
+      ).padStart(2, "0")}`;
+    }
+
+    return [
+      date.getFullYear(),
+      String(date.getMonth() + 1).padStart(2, "0"),
+      String(date.getDate()).padStart(2, "0")
+    ].join("-");
+  }
+
+  enquiries.forEach((item) => {
+    const key = getRecordKey(item.created_at);
+    const bucket = buckets.find((b) => b.key === key);
+
+    if (bucket) bucket.enquiries++;
+  });
+
+  blogs.forEach((item) => {
+    const key = getRecordKey(item.created_at);
+    const bucket = buckets.find((b) => b.key === key);
+
+    if (bucket) bucket.blogs++;
+  });
+
+  return buckets;
+}
+
+// ACTIVITY CHART
+function ActivityChart({ enquiries, blogs, range }) {
+  const data = getActivityData(enquiries, blogs, range);
+
+  const maxValue = Math.max(
+    1,
+    ...data.map((item) =>
+      Math.max(item.enquiries, item.blogs)
+    )
+  );
+
+  const chartHeight = 160;
+  const chartWidth = 700;
+
+  const getPoints = (key) =>
+    data.map((item, index) => {
+      const x =
+        data.length === 1
+          ? chartWidth / 2
+          : (index / (data.length - 1)) * chartWidth;
+
+      const y =
+        178 - (item[key] / maxValue) * chartHeight;
+
+      return `${x},${y}`;
+    }).join(" ");
+
+  const labelIndexes = [
+    0,
+    Math.floor((data.length - 1) / 4),
+    Math.floor((data.length - 1) / 2),
+    Math.floor(((data.length - 1) * 3) / 4),
+    data.length - 1
+  ];
+
+  const yLabels = [
+    maxValue,
+    Math.ceil(maxValue * 0.75),
+    Math.ceil(maxValue * 0.5),
+    Math.ceil(maxValue * 0.25),
+    0
+  ];
+
   return (
     <div className="activity-chart">
       <div className="chart-y-labels">
-        <span>40</span>
-        <span>30</span>
-        <span>20</span>
-        <span>10</span>
-        <span>0</span>
+        {yLabels.map((value, index) => (
+          <span key={index}>{value}</span>
+        ))}
       </div>
 
       <div className="chart-plot">
-        <svg viewBox="0 0 700 190" preserveAspectRatio="none">
+        <svg
+          viewBox="0 0 700 190"
+          preserveAspectRatio="none"
+        >
           {[10, 52, 94, 136, 178].map((y, i) => (
             <line
               key={i}
@@ -114,7 +226,7 @@ function ActivityChart() {
           ))}
 
           <polyline
-            points="0,140 63,119 126,115 189,99 252,118 315,130 378,105 441,92 504,101 567,80 630,105 700,110"
+            points={getPoints("enquiries")}
             fill="none"
             stroke="#1677e8"
             strokeWidth="3"
@@ -123,7 +235,7 @@ function ActivityChart() {
           />
 
           <polyline
-            points="0,119 63,91 126,85 189,72 252,87 315,100 378,74 441,59 504,65 567,53 630,76 700,80"
+            points={getPoints("blogs")}
             fill="none"
             stroke="#f59a18"
             strokeWidth="3"
@@ -131,47 +243,48 @@ function ActivityChart() {
             strokeLinejoin="round"
           />
 
-          {[
-            [0,140],[63,119],[126,115],[189,99],[252,118],
-            [315,130],[378,105],[441,92],[504,101],[567,80],
-            [630,105],[700,110]
-          ].map(([x, y], i) => (
-            <circle
-              key={i}
-              cx={x}
-              cy={y}
-              r="4.5"
-              fill="#1677e8"
-            />
-          ))}
+          {data.map((item, index) => {
+            const x =
+              data.length === 1
+                ? chartWidth / 2
+                : (index / (data.length - 1)) * chartWidth;
 
-          {[
-            [0,119],[63,91],[126,85],[189,72],[252,87],
-            [315,100],[378,74],[441,59],[504,65],[567,53],
-            [630,76],[700,80]
-          ].map(([x, y], i) => (
-            <circle
-              key={i}
-              cx={x}
-              cy={y}
-              r="4.5"
-              fill="#f59a18"
-            />
-          ))}
+            const enquiryY =
+              178 - (item.enquiries / maxValue) * chartHeight;
+
+            const blogY =
+              178 - (item.blogs / maxValue) * chartHeight;
+
+            return (
+              <g key={item.key}>
+                <circle
+                  cx={x}
+                  cy={enquiryY}
+                  r="3.5"
+                  fill="#1677e8"
+                />
+                <circle
+                  cx={x}
+                  cy={blogY}
+                  r="3.5"
+                  fill="#f59a18"
+                />
+              </g>
+            );
+          })}
         </svg>
 
         <div className="chart-x-labels">
-          <span>Apr 1</span>
-          <span>Apr 8</span>
-          <span>Apr 15</span>
-          <span>Apr 22</span>
-          <span>Apr 30</span>
+          {labelIndexes.map((index, i) => (
+            <span key={i}>{data[index]?.label}</span>
+          ))}
         </div>
       </div>
     </div>
   );
 }
 
+// MAIN DASHBOARD
 export default function AdminDashboard() {
   const navigate = useNavigate();
 
@@ -182,6 +295,13 @@ export default function AdminDashboard() {
   const [isLoadingEnquiries, setIsLoadingEnquiries] = useState(true);
   const [enquiryError, setEnquiryError] = useState("");
 
+  const [blogs, setBlogs] = useState([]);
+  const [isLoadingBlogs, setIsLoadingBlogs] = useState(true);
+  const [blogError, setBlogError] = useState("");
+
+  // CHART FILTER
+  const [activityRange, setActivityRange] = useState("30");
+
   // FETCH ENQUIRIES
   useEffect(() => {
     const fetchEnquiries = async () => {
@@ -190,7 +310,7 @@ export default function AdminDashboard() {
           "http://localhost/vsk-backend/get_enquiries.php",
           {
             method: "GET",
-            credentials: "include",
+            credentials: "include"
           }
         );
 
@@ -216,7 +336,48 @@ export default function AdminDashboard() {
     fetchEnquiries();
   }, []);
 
-  // TODAY'S ENQUIRY COUNT
+  // FETCH BLOGS
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const response = await fetch(
+          "http://localhost/vsk-backend/get_blogs.php",
+          {
+            method: "GET",
+            credentials: "include"
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          throw new Error(
+            data.message || "Unable to load blogs."
+          );
+        }
+
+        setBlogs(data.blogs || []);
+      } catch (error) {
+        console.error("Blog fetching failed:", error);
+        setBlogError(
+          error.message || "Unable to load blogs."
+        );
+      } finally {
+        setIsLoadingBlogs(false);
+      }
+    };
+
+    fetchBlogs();
+  }, []);
+
+  // BLOG COUNTS
+  const totalBlogs = blogs.length;
+
+  const publishedBlogs = blogs.filter(
+    (blog) => blog.status === "published"
+  ).length;
+
+  // TODAY'S ENQUIRIES
   const today = new Date();
 
   const todayDate =
@@ -232,7 +393,9 @@ export default function AdminDashboard() {
   const formatEnquiryDate = (date) => {
     if (!date) return "—";
 
-    const parsedDate = new Date(date.replace(" ", "T"));
+    const parsedDate = new Date(
+      date.replace(" ", "T")
+    );
 
     if (Number.isNaN(parsedDate.getTime())) {
       return date;
@@ -241,7 +404,7 @@ export default function AdminDashboard() {
     return parsedDate.toLocaleDateString("en-IN", {
       day: "2-digit",
       month: "short",
-      year: "numeric",
+      year: "numeric"
     });
   };
 
@@ -254,7 +417,7 @@ export default function AdminDashboard() {
     navigate("/admin/blogs");
   };
 
-  // ADMIN LOGOUT
+  // LOGOUT
   const handleLogout = async (e) => {
     e.preventDefault();
 
@@ -267,7 +430,7 @@ export default function AdminDashboard() {
         "http://localhost/vsk-backend/admin_logout.php",
         {
           method: "POST",
-          credentials: "include",
+          credentials: "include"
         }
       );
 
@@ -279,7 +442,9 @@ export default function AdminDashboard() {
 
       navigate("/admin/login", { replace: true });
     } catch (error) {
-      alert(error.message || "Unable to logout. Please try again.");
+      alert(
+        error.message || "Unable to logout. Please try again."
+      );
       setIsLoggingOut(false);
     }
   };
@@ -287,7 +452,7 @@ export default function AdminDashboard() {
   return (
     <div className="admin-container">
 
-      {/* LEFT SIDEBAR */}
+      {/* SIDEBAR */}
       <aside className={`sidebar ${sidebarOpen ? "" : "closed"}`}>
         <div className="sidebar-logo">
           <img src="/VSK.png" alt="VSK Construction" />
@@ -348,7 +513,7 @@ export default function AdminDashboard() {
       {/* MAIN CONTENT */}
       <main className="main-content" id="dashboard">
 
-        {/* TOP HEADER */}
+        {/* HEADER */}
         <header className="dashboard-header">
           <div className="header-left">
             <button
@@ -375,7 +540,7 @@ export default function AdminDashboard() {
           </div>
         </header>
 
-        {/* WELCOME BANNER */}
+        {/* WELCOME */}
         <section className="welcome-banner">
           <div className="welcome-content">
             <h1>Welcome back, Admin!</h1>
@@ -388,7 +553,13 @@ export default function AdminDashboard() {
         <section className="stats-grid">
           <StatCard
             icon={Mail}
-            number={isLoadingEnquiries ? "..." : enquiries.length}
+            number={
+              isLoadingEnquiries
+                ? "..."
+                : enquiryError
+                ? "—"
+                : enquiries.length
+            }
             label="Total Enquiries"
             color="blue"
             points="0,28 40,22 80,25 120,17 160,22 200,15 240,20 280,10"
@@ -396,7 +567,13 @@ export default function AdminDashboard() {
 
           <StatCard
             icon={BookOpen}
-            number="12"
+            number={
+              isLoadingBlogs
+                ? "..."
+                : blogError
+                ? "—"
+                : totalBlogs
+            }
             label="Total Blogs"
             color="orange"
             points="0,30 40,22 80,27 120,17 160,25 200,12 240,19 280,8"
@@ -404,7 +581,13 @@ export default function AdminDashboard() {
 
           <StatCard
             icon={Eye}
-            number="8"
+            number={
+              isLoadingBlogs
+                ? "..."
+                : blogError
+                ? "—"
+                : publishedBlogs
+            }
             label="Published Blogs"
             color="green"
             points="0,29 40,24 80,26 120,16 160,20 200,11 240,18 280,7"
@@ -412,7 +595,13 @@ export default function AdminDashboard() {
 
           <StatCard
             icon={Mail}
-            number={isLoadingEnquiries ? "..." : todayEnquiries}
+            number={
+              isLoadingEnquiries
+                ? "..."
+                : enquiryError
+                ? "—"
+                : todayEnquiries
+            }
             label="Today's Enquiries"
             color="purple"
             points="0,31 40,25 80,27 120,15 160,22 200,13 240,19 280,7"
@@ -421,28 +610,51 @@ export default function AdminDashboard() {
 
         {/* CHART AND QUICK ACTIONS */}
         <section className="dashboard-middle">
+
           <div className="dashboard-card activity-card">
             <div className="card-heading">
-              <h3><BarChart3 /> Website Activity</h3>
+              <h3>
+                <BarChart3 /> Website Activity
+              </h3>
 
-              <select defaultValue="30">
-                <option value="30">Last 30 Days</option>
+              <select
+                value={activityRange}
+                onChange={(e) => setActivityRange(e.target.value)}
+              >
                 <option value="7">Last 7 Days</option>
+                <option value="30">Last 30 Days</option>
                 <option value="365">Last 12 Months</option>
               </select>
             </div>
 
             <div className="chart-legend">
-              <span><i className="dot blue-dot"></i> Enquiries</span>
-              <span><i className="dot orange-dot"></i> Blog Views</span>
+              <span>
+                <i className="dot blue-dot"></i>
+                Enquiries
+              </span>
+
+              <span>
+                <i className="dot orange-dot"></i>
+                Blogs Added
+              </span>
             </div>
 
-            <ActivityChart />
+            {isLoadingEnquiries || isLoadingBlogs ? (
+              <p>Loading activity data...</p>
+            ) : (
+              <ActivityChart
+                enquiries={enquiries}
+                blogs={blogs}
+                range={activityRange}
+              />
+            )}
           </div>
 
           {/* QUICK ACTIONS */}
           <div className="dashboard-card quick-card">
-            <h3><Zap className="zap-icon" /> Quick Actions</h3>
+            <h3>
+              <Zap className="zap-icon" /> Quick Actions
+            </h3>
 
             <div className="quick-grid">
               <a
@@ -495,7 +707,9 @@ export default function AdminDashboard() {
           {/* RECENT ENQUIRIES */}
           <div className="dashboard-card enquiries-card" id="enquiries">
             <div className="card-heading">
-              <h3><List /> Recent Contact Enquiries</h3>
+              <h3>
+                <List /> Recent Contact Enquiries
+              </h3>
 
               <a
                 href="/admin/enquiries"
@@ -562,7 +776,9 @@ export default function AdminDashboard() {
           {/* LATEST BLOGS */}
           <div className="dashboard-card latest-blogs" id="blogs">
             <div className="card-heading">
-              <h3><FileText /> Latest Blogs</h3>
+              <h3>
+                <FileText /> Latest Blogs
+              </h3>
 
               <a
                 href="/admin/blogs"
@@ -575,22 +791,50 @@ export default function AdminDashboard() {
               </a>
             </div>
 
-            {blogs.map((blog, index) => (
-              <div className="blog-item" key={index}>
-                <img src={blog.image} alt={blog.title} />
+            {isLoadingBlogs ? (
+              <p>Loading blogs...</p>
+            ) : blogError ? (
+              <p className="blogs-error">{blogError}</p>
+            ) : blogs.length === 0 ? (
+              <p>No blogs have been added yet.</p>
+            ) : (
+              blogs.slice(0, 3).map((blog) => (
+                <div className="blog-item" key={blog.id}>
+                  {blog.image ? (
+                    <img
+                      src={blog.image}
+                      alt={blog.title}
+                      onError={(e) => {
+                        e.currentTarget.style.display = "none";
+                      }}
+                    />
+                  ) : (
+                    <div className="blog-image-placeholder">
+                      <FileText size={25} />
+                    </div>
+                  )}
 
-                <div className="blog-info">
-                  <h4>{blog.title}</h4>
+                  <div className="blog-info">
+                    <h4>{blog.title}</h4>
 
-                  <p>
-                    <CalendarDays size={14} />
-                    {blog.date}
-                  </p>
+                    <p>
+                      <CalendarDays size={14} />
+                      {formatEnquiryDate(blog.created_at)}
+                    </p>
+                  </div>
+
+                  <span
+                    className={
+                      blog.status === "published"
+                        ? "published"
+                        : "blog-status draft"
+                    }
+                  >
+                    {blog.status}
+                  </span>
                 </div>
-
-                <span className="published">Published</span>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </section>
       </main>

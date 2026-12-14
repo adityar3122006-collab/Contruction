@@ -256,3 +256,58 @@
     flex-wrap: wrap;
   }
 }
+
+
+/* BLOG ACTION BUTTONS */
+.blog-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-blog-btn,
+.delete-blog-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.edit-blog-btn {
+  background: #e8f0fe;
+  color: #2457a7;
+}
+
+.edit-blog-btn:hover {
+  background: #d4e3fc;
+}
+
+.delete-blog-btn {
+  background: #fde8e7;
+  color: #c62828;
+}
+
+.delete-blog-btn:hover {
+  background: #fbd1cf;
+}
+
+.edit-blog-btn:disabled,
+.delete-blog-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* MOBILE ACTION BUTTONS */
+@media (max-width: 768px) {
+  .blog-action-buttons {
+    min-width: 150px;
+  }
+}
+

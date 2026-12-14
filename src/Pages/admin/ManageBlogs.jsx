@@ -1,7 +1,14 @@
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Plus, FileText, X } from "lucide-react";
+import {
+  ArrowLeft,
+  Plus,
+  FileText,
+  X,
+  Pencil,
+  Trash2,
+} from "lucide-react";
 import "./ManageBlogs.css";
 
 export default function ManageBlogs() {
@@ -12,16 +19,20 @@ export default function ManageBlogs() {
   const [error, setError] = useState("");
   const [showForm, setShowForm] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [deletingId, setDeletingId] = useState(null);
+  const [editingId, setEditingId] = useState(null);
   const [message, setMessage] = useState("");
 
-  const [form, setForm] = useState({
+  const emptyForm = {
     title: "",
     slug: "",
     excerpt: "",
     content: "",
     image: "",
     status: "draft",
-  });
+  };
+
+  const [form, setForm] = useState(emptyForm);
 
   // FETCH BLOGS
   const fetchBlogs = async () => {
@@ -74,7 +85,37 @@ export default function ManageBlogs() {
       .replace(/-+/g, "-");
   };
 
-  // ADD BLOG
+  // OPEN ADD FORM
+  const handleAddNew = () => {
+    setEditingId(null);
+    setForm(emptyForm);
+    setMessage("");
+    setShowForm(true);
+  };
+
+  // OPEN EDIT FORM
+  const handleEdit = (blog) => {
+    setEditingId(blog.id);
+
+    setForm({
+      title: blog.title || "",
+      slug: blog.slug || "",
+      excerpt: blog.excerpt || "",
+      content: blog.content || "",
+      image: blog.image || "",
+      status: blog.status || "draft",
+    });
+
+    setMessage("");
+    setShowForm(true);
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
+
+  // ADD OR UPDATE BLOG
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -88,12 +129,25 @@ export default function ManageBlogs() {
       slug: form.slug.trim() || generateSlug(form.title),
     };
 
+    if (!blogData.slug) {
+      setMessage("Please enter a valid blog title or slug.");
+      return;
+    }
+
+    if (editingId) {
+      blogData.id = editingId;
+    }
+
     try {
       setSaving(true);
       setMessage("");
 
+      const endpoint = editingId
+        ? "update_blog.php"
+        : "add_blog.php";
+
       const response = await fetch(
-        "http://localhost/vsk-backend/add_blog.php",
+        `http://localhost/vsk-backend/${endpoint}`,
         {
           method: "POST",
           credentials: "include",
@@ -110,23 +164,67 @@ export default function ManageBlogs() {
         throw new Error(data.message || "Unable to save blog.");
       }
 
-      setMessage("Blog saved successfully!");
+      setMessage(
+        editingId
+          ? "Blog updated successfully!"
+          : "Blog added successfully!"
+      );
 
-      setForm({
-        title: "",
-        slug: "",
-        excerpt: "",
-        content: "",
-        image: "",
-        status: "draft",
-      });
-
+      setForm(emptyForm);
+      setEditingId(null);
       setShowForm(false);
+
       await fetchBlogs();
     } catch (err) {
       setMessage(err.message || "Something went wrong.");
     } finally {
       setSaving(false);
+    }
+  };
+
+  // DELETE BLOG
+  const handleDelete = async (id) => {
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this blog? This action cannot be undone."
+    );
+
+    if (!confirmed) return;
+
+    try {
+      setDeletingId(id);
+      setMessage("");
+
+      const response = await fetch(
+        "http://localhost/vsk-backend/delete_blog.php",
+        {
+          method: "POST",
+          credentials: "include",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({ id }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        throw new Error(data.message || "Unable to delete blog.");
+      }
+
+      setMessage("Blog deleted successfully.");
+
+      if (editingId === id) {
+        setEditingId(null);
+        setForm(emptyForm);
+        setShowForm(false);
+      }
+
+      await fetchBlogs();
+    } catch (err) {
+      setMessage(err.message || "Something went wrong.");
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -156,10 +254,7 @@ export default function ManageBlogs() {
 
         <button
           className="add-blog-btn"
-          onClick={() => {
-            setMessage("");
-            setShowForm(true);
-          }}
+          onClick={handleAddNew}
         >
           <Plus size={18} />
           Add New Blog
@@ -176,11 +271,17 @@ export default function ManageBlogs() {
         <div className="blog-form-card">
 
           <div className="blog-form-heading">
-            <h2>Create New Blog</h2>
+            <h2>
+              {editingId ? "Edit Blog" : "Create New Blog"}
+            </h2>
 
             <button
               type="button"
-              onClick={() => setShowForm(false)}
+              onClick={() => {
+                setShowForm(false);
+                setEditingId(null);
+                setForm(emptyForm);
+              }}
               className="close-blog-form"
             >
               <X />
@@ -250,7 +351,11 @@ export default function ManageBlogs() {
               <button
                 type="button"
                 className="cancel-blog-btn"
-                onClick={() => setShowForm(false)}
+                onClick={() => {
+                  setShowForm(false);
+                  setEditingId(null);
+                  setForm(emptyForm);
+                }}
               >
                 Cancel
               </button>
@@ -260,7 +365,11 @@ export default function ManageBlogs() {
                 className="save-blog-btn"
                 disabled={saving}
               >
-                {saving ? "Saving..." : "Save Blog"}
+                {saving
+                  ? "Saving..."
+                  : editingId
+                  ? "Update Blog"
+                  : "Save Blog"}
               </button>
             </div>
 
@@ -290,6 +399,7 @@ export default function ManageBlogs() {
                   <th>Slug</th>
                   <th>Status</th>
                   <th>Date</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
 
@@ -297,19 +407,52 @@ export default function ManageBlogs() {
                 {blogs.map((blog, index) => (
                   <tr key={blog.id}>
                     <td>{index + 1}</td>
+
                     <td>{blog.title}</td>
+
                     <td>{blog.slug}</td>
+
                     <td>
                       <span className={`blog-status ${blog.status}`}>
                         {blog.status}
                       </span>
                     </td>
+
                     <td>
                       {blog.created_at
                         ? new Date(
                             blog.created_at.replace(" ", "T")
                           ).toLocaleDateString("en-IN")
                         : "—"}
+                    </td>
+
+                    <td>
+                      <div className="blog-action-buttons">
+
+                        <button
+                          type="button"
+                          className="edit-blog-btn"
+                          onClick={() => handleEdit(blog)}
+                          title="Edit Blog"
+                        >
+                          <Pencil size={16} />
+                          Edit
+                        </button>
+
+                        <button
+                          type="button"
+                          className="delete-blog-btn"
+                          onClick={() => handleDelete(blog.id)}
+                          disabled={deletingId === blog.id}
+                          title="Delete Blog"
+                        >
+                          <Trash2 size={16} />
+                          {deletingId === blog.id
+                            ? "Deleting..."
+                            : "Delete"}
+                        </button>
+
+                      </div>
                     </td>
                   </tr>
                 ))}

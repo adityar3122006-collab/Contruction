@@ -19,6 +19,11 @@ import ContactEnquiries from './Pages/admin/ContactEnquiries';
 import AdminProtectedRoute from './Pages/admin/AdminProtectedRoute';
 import ManageBlogs from './Pages/admin/ManageBlogs';
 
+import UserRegister from './Pages/user/UserRegister';
+import UserLogin from './Pages/user/UserLogin';
+import UserDashboard from './Pages/user/UserDashboard';
+import UserProtectedRoute from './Pages/user/UserProtectedRoute';
+
 function WebsiteLayout() {
   return (
     <>
@@ -43,6 +48,7 @@ function App() {
       <ScrollToTop />
 
       <Routes>
+        {/* Admin Routes */}
         <Route
           path="/admin/login"
           element={<AdminLogin />}
@@ -61,10 +67,29 @@ function App() {
         </Route>
 
         <Route
-            path="/admin/blogs"
-            element={<ManageBlogs />}
+          path="/admin/blogs"
+          element={<ManageBlogs />}
         />
 
+        {/* Customer Routes */}
+        <Route
+          path="/user/register"
+          element={<UserRegister />}
+        />
+
+        <Route
+          path="/user/login"
+          element={<UserLogin />}
+        />
+
+        <Route element={<UserProtectedRoute />}>
+          <Route
+            path="/user/dashboard"
+            element={<UserDashboard />}
+          />
+        </Route>
+
+        {/* Public Website Routes */}
         <Route
           path="/*"
           element={<WebsiteLayout />}

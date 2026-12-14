@@ -1,0 +1,226 @@
+
+.user-dashboard-page {
+  min-height: 80vh;
+  padding: 60px 20px;
+  background: var(--light-bg, #F5F7FA);
+}
+
+.user-dashboard-container {
+  width: min(1180px, 90%);
+  margin: 0 auto;
+}
+
+.user-dashboard-loading {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--navy, #172B42);
+  font-weight: 700;
+}
+
+.user-dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  padding: 35px;
+  margin-bottom: 30px;
+  background: var(--navy, #172B42);
+  border-radius: 12px;
+  color: var(--white, #FFFFFF);
+  box-shadow: var(--shadow);
+}
+
+.user-dashboard-label {
+  color: var(--orange, #F39A35);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.user-dashboard-header h1 {
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.user-dashboard-header > div > p:last-child {
+  color: #D5DDE6;
+  font-size: 14px;
+}
+
+.user-dashboard-logout {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  background: var(--orange, #F39A35);
+  color: var(--navy, #172B42);
+  font-size: 14px;
+  font-weight: 800;
+  transition: var(--transition);
+}
+
+.user-dashboard-logout:hover {
+  background: #E88925;
+  transform: translateY(-2px);
+}
+
+.user-dashboard-logout:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.user-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.user-dashboard-card {
+  padding: 28px;
+  background: var(--white, #FFFFFF);
+  border: 1px solid var(--border, #E5EAF0);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.user-dashboard-card:hover {
+  transform: translateY(-5px);
+}
+
+.user-dashboard-card-icon {
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background: rgba(243, 154, 53, 0.15);
+  color: var(--navy, #172B42);
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.user-dashboard-card h3 {
+  color: var(--navy, #172B42);
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.user-dashboard-card p {
+  color: var(--muted, #687789);
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.user-dashboard-card span,
+.user-dashboard-card a {
+  color: var(--orange, #F39A35);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.user-dashboard-card a:hover {
+  color: var(--navy, #172B42);
+}
+
+.user-dashboard-profile {
+  padding: 32px;
+  background: var(--white, #FFFFFF);
+  border: 1px solid var(--border, #E5EAF0);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+.user-dashboard-section-heading {
+  margin-bottom: 25px;
+}
+
+.user-dashboard-section-heading h2 {
+  color: var(--navy, #172B42);
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+.user-dashboard-section-heading p {
+  color: var(--muted, #687789);
+  font-size: 13px;
+}
+
+.user-dashboard-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.user-dashboard-details > div {
+  padding: 16px;
+  background: var(--light-bg, #F5F7FA);
+  border-radius: 7px;
+}
+
+.user-dashboard-details label {
+  display: block;
+  color: var(--muted, #687789);
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.user-dashboard-details p {
+  color: var(--navy, #172B42);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 768px) {
+  .user-dashboard-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .user-dashboard-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 25px;
+  }
+
+  .user-dashboard-header h1 {
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 550px) {
+  .user-dashboard-page {
+    padding: 35px 0;
+  }
+
+  .user-dashboard-container {
+    width: 92%;
+  }
+
+  .user-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .user-dashboard-details {
+    grid-template-columns: 1fr;
+  }
+
+  .user-dashboard-profile {
+    padding: 22px;
+  }
+
+  .user-dashboard-logout {
+    width: 100%;
+  }
+}

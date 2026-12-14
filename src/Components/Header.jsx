@@ -1,11 +1,52 @@
 
-import React, { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Phone } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Menu, X, Phone, UserRound } from 'lucide-react';
 import './Header.css';
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [customer, setCustomer] = useState(null);
+
+  const location = useLocation();
+
+  // Check customer login status
+  useEffect(() => {
+    const checkCustomer = () => {
+      try {
+        const savedCustomer = localStorage.getItem('customer');
+
+        if (savedCustomer) {
+          setCustomer(JSON.parse(savedCustomer));
+        } else {
+          setCustomer(null);
+        }
+      } catch (error) {
+        console.error('Unable to read customer account:', error);
+        setCustomer(null);
+      }
+    };
+
+    checkCustomer();
+
+    // Listen for login/logout changes
+    window.addEventListener('storage', checkCustomer);
+    window.addEventListener('customerAuthChanged', checkCustomer);
+
+    return () => {
+      window.removeEventListener('storage', checkCustomer);
+      window.removeEventListener('customerAuthChanged', checkCustomer);
+    };
+  }, [location.pathname]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  const customerName =
+    customer?.full_name ||
+    customer?.name ||
+    'My Account';
 
   const navLinks = [
     { name: 'Home', link: '/' },
@@ -15,15 +56,11 @@ function Header() {
     { name: 'Contact', link: '/contact' }
   ];
 
-  const closeMenu = () => {
-    setMenuOpen(false);
-  };
-
   return (
     <header className="header">
       <div className="container header-container">
 
-        {/* VSK Company Logo */}
+        {/* Company Logo */}
         <Link
           to="/"
           className="logo"
@@ -54,15 +91,32 @@ function Header() {
           ))}
         </nav>
 
-        {/* Contact Button */}
-        <Link
-          to="/contact"
-          className="header-contact"
-          onClick={closeMenu}
-        >
-          <Phone size={16} />
-          <span>Get In Touch</span>
-        </Link>
+        {/* Right Side Actions */}
+        <div className="header-actions">
+
+          <Link
+            to="/contact"
+            className="header-contact"
+            onClick={closeMenu}
+          >
+            <Phone size={16} />
+            <span>Get In Touch</span>
+          </Link>
+
+          {/* Customer Account */}
+          {customer && (
+            <Link
+              to="/user/dashboard"
+              className="header-user"
+              onClick={closeMenu}
+              title="Open Customer Dashboard"
+            >
+              <UserRound size={19} />
+              <span>{customerName}</span>
+            </Link>
+          )}
+
+        </div>
 
         {/* Mobile Menu Button */}
         <button

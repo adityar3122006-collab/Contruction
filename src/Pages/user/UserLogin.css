@@ -1,0 +1,222 @@
+
+.user-login-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: var(--light-bg, #F5F7FA);
+}
+
+.user-login-container {
+  width: 100%;
+  max-width: 460px;
+  background: var(--white, #FFFFFF);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: var(--shadow, 0 8px 25px rgba(23, 43, 66, 0.08));
+}
+
+.user-login-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.user-login-heading h1 {
+  color: var(--navy, #172B42);
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.user-login-heading p {
+  color: var(--muted, #687789);
+  font-size: 14px;
+}
+
+.user-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.user-login-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-login-group label {
+  color: var(--navy, #172B42);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-login-group input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border, #E5EAF0);
+  border-radius: 6px;
+  font-size: 14px;
+  color: var(--text, #263445);
+  background: var(--white, #FFFFFF);
+  outline: none;
+  box-sizing: border-box;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-login-group input:focus {
+  border-color: var(--orange, #F39A35);
+  box-shadow: 0 0 0 3px rgba(243, 154, 53, 0.15);
+}
+
+.user-login-password {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border, #E5EAF0);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-login-password:focus-within {
+  border-color: var(--orange, #F39A35);
+  box-shadow: 0 0 0 3px rgba(243, 154, 53, 0.15);
+}
+
+.user-login-password input {
+  border: none;
+  box-shadow: none;
+}
+
+.user-login-password input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.user-login-password button {
+  padding: 10px;
+  border: none;
+  background: transparent;
+  color: var(--navy, #172B42);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-login-password button:hover {
+  color: var(--orange, #F39A35);
+}
+
+.user-login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.user-login-options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--text, #263445);
+}
+
+.user-login-options input {
+  accent-color: var(--orange, #F39A35);
+}
+
+.user-login-options a {
+  color: var(--navy, #172B42);
+  text-decoration: none;
+  font-weight: 700;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-login-options a:hover {
+  color: var(--orange, #F39A35);
+}
+
+.user-login-message {
+  padding: 13px 16px;
+  margin: 5px 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.user-login-message.success {
+  color: #166534;
+  background: #DCFCE7;
+  border: 1px solid #86EFAC;
+}
+
+.user-login-message.error {
+  color: #991B1B;
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+}
+
+.user-login-submit {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  background: var(--orange, #F39A35);
+  color: var(--navy, #172B42);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-login-submit:hover {
+  background: #E88925;
+  transform: translateY(-2px);
+}
+
+.user-login-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.user-login-register {
+  text-align: center;
+  color: var(--muted, #687789);
+  font-size: 13px;
+  margin: 0;
+}
+
+.user-login-register a {
+  color: var(--navy, #172B42);
+  font-weight: 800;
+  text-decoration: none;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-login-register a:hover {
+  color: var(--orange, #F39A35);
+}
+
+@media (max-width: 600px) {
+  .user-login-page {
+    padding: 35px 15px;
+  }
+
+  .user-login-container {
+    padding: 28px 20px;
+  }
+
+  .user-login-heading h1 {
+    font-size: 25px;
+  }
+
+  .user-login-options {
+    flex-wrap: wrap;
+  }
+}

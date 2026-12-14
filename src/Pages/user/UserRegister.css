@@ -1,0 +1,234 @@
+
+.user-register-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: var(--light-bg, #F5F7FA);
+}
+
+.user-register-container {
+  width: 100%;
+  max-width: 560px;
+  background: var(--white, #FFFFFF);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: var(--shadow, 0 8px 25px rgba(23, 43, 66, 0.08));
+}
+
+.user-register-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.user-register-heading h1 {
+  color: var(--navy, #172B42);
+  font-size: 30px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.user-register-heading p {
+  color: var(--muted, #687789);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.user-register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.user-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.user-form-group label {
+  color: var(--navy, #172B42);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.user-form-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border, #E5EAF0);
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  color: var(--text, #263445);
+  background: var(--white, #FFFFFF);
+  box-sizing: border-box;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-form-group input:focus {
+  border-color: var(--orange, #F39A35);
+  box-shadow: 0 0 0 3px rgba(243, 154, 53, 0.15);
+}
+
+.user-password-wrapper {
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--border, #E5EAF0);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-password-wrapper:focus-within {
+  border-color: var(--orange, #F39A35);
+  box-shadow: 0 0 0 3px rgba(243, 154, 53, 0.15);
+}
+
+.user-password-wrapper input {
+  border: none;
+  box-shadow: none;
+}
+
+.user-password-wrapper input:focus {
+  border: none;
+  box-shadow: none;
+}
+
+.user-password-toggle {
+  border: none;
+  background: transparent;
+  color: var(--navy, #172B42);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 10px;
+  cursor: pointer;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-password-toggle:hover {
+  color: var(--orange, #F39A35);
+}
+
+.user-form-error {
+  color: #D93025;
+  font-size: 12px;
+}
+
+.user-register-message {
+  padding: 13px 16px;
+  margin: 5px 0;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.user-register-message.success {
+  color: #166534;
+  background: #DCFCE7;
+  border: 1px solid #86EFAC;
+}
+
+.user-register-message.error {
+  color: #991B1B;
+  background: #FEE2E2;
+  border: 1px solid #FCA5A5;
+}
+
+.user-register-submit {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  border-radius: 6px;
+  background: var(--orange, #F39A35);
+  color: var(--navy, #172B42);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-register-submit:hover {
+  background: #E88925;
+  transform: translateY(-2px);
+}
+
+.user-register-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.user-register-login {
+  text-align: center;
+  color: var(--muted, #687789);
+  font-size: 13px;
+  margin: 0;
+}
+
+.user-register-login a {
+  color: var(--navy, #172B42);
+  font-weight: 800;
+  text-decoration: none;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-register-login a:hover {
+  color: var(--orange, #F39A35);
+}
+
+.user-form-group .PhoneInput {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0 12px;
+  border: 1px solid var(--border, #E5EAF0);
+  border-radius: 6px;
+  box-sizing: border-box;
+  transition: var(--transition, all 0.3s ease);
+}
+
+.user-form-group .PhoneInput:focus-within {
+  border-color: var(--orange, #F39A35);
+  box-shadow: 0 0 0 3px rgba(243, 154, 53, 0.15);
+}
+
+.user-form-group .PhoneInputCountry {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.user-form-group .PhoneInputCountrySelect {
+  border: none;
+  outline: none;
+  background: transparent;
+}
+
+.user-form-group .PhoneInputInput {
+  border: none;
+  box-shadow: none;
+  padding: 12px 0;
+}
+
+.user-form-group .PhoneInputInput:focus {
+  border: none;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .user-register-page {
+    padding: 35px 15px;
+  }
+
+  .user-register-container {
+    padding: 25px 20px;
+  }
+
+  .user-register-heading h1 {
+    font-size: 25px;
+  }
+}
